@@ -29,9 +29,9 @@ for the new project.
 The first plan (per-tool demos: NB3 parallax scene, image-to-3D bake-off,
 gates, metrics, benchmark freeze protocol) was overengineering: tools without
 a target. The review process added process to compensate for the missing
-purpose. This plan inverts it: **a demo exists only when cerea-vice has a
-need for its output.** One need, one afternoon-ish, one artifact that could
-ship into the game.
+purpose. This plan inverts it: **a probe exists only to answer a named tool
+question for the target game.** One question, one afternoon-ish, one sample
+artifact.
 
 ## What the rebooted game actually needs (LoD-Berlin)
 
@@ -55,11 +55,13 @@ style guide = the district-identity probe's target.
    (palette, flat-shading, no runtime fetches).
 3. Judge: does it look right next to the existing world (side-by-side
    screenshot), does it import, what did it cost?
-4. Verdict in the probe folder: **ship / keep / drop** — and the artifact
-   either lands in cerea-vice or the probe dies.
+4. Verdict in the probe folder: **ship / keep / drop** — recipes and sample
+   artifacts stay here for the game project to adopt; the lab never builds
+   the game itself.
 
-Style references are the existing game itself: palette.ts colors,
-builders.ts boxes, VISION.md wording. No benchmark sets, no scoring rubrics,
+Style references: cerea-vice's palette-driven flat-shaded look as the
+standing reference until the new project defines its own. No benchmark sets,
+no scoring rubrics,
 no cross-demo freeze rules. If a probe can't state its game slot in one
 sentence, it doesn't start.
 
