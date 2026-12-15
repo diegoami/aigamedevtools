@@ -1,0 +1,49 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/fixture/node_modules/three/build/three.module.js","three/addons/":"/fixture/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+// Disposable P8 viewer. mode=lineup: one GLB, hero or side view. mode=street: the P2 block with a set of vehicles.
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+const q = new URLSearchParams(location.search), [W, H] = (q.get('size') || '1280,720').split(',').map(Number), mode = q.get('mode') || 'lineup';
+const haze = 0xb3b6b4, renderer = new THREE.WebGLRenderer({antialias: true, preserveDrawingBuffer: true});
+renderer.setPixelRatio(1); renderer.setSize(W, H, false); document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(haze); scene.fog = new THREE.Fog(haze, 160, 1100);
+scene.add(new THREE.HemisphereLight(0xfff0dc, 0x6f665a, 2.3));
+const sun = new THREE.DirectionalLight(0xffe6c0, 2); sun.position.set(-200, 300, 100); scene.add(sun);
+const lam = c => new THREE.MeshLambertMaterial({color: c});
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(2000, 2000), lam(0x878479)); ground.rotation.x = -Math.PI / 2; ground.position.y = -.02; scene.add(ground);
+const loader = new GLTFLoader();
+async function vehicle(path, yaw = 0, flip = false) {
+  const g = (await loader.loadAsync(path)).scene.clone();
+  g.traverse(o => { if (o.isMesh) { if (!o.geometry.attributes.normal) o.geometry.computeVertexNormals(); o.material = new THREE.MeshLambertMaterial({vertexColors: true}); } });
+  const w = new THREE.Group(); w.add(g); if (flip) g.rotation.y = Math.PI; w.rotation.y = yaw; return w;
+}
+let camera;
+if (mode === 'lineup') {
+  const len = Number(q.get('len')), v = await vehicle(q.get('glb'), 0, q.get('flip') === '1'); scene.add(v);
+  const road = new THREE.Mesh(new THREE.PlaneGeometry(200, 30), lam(0x52535a)); road.rotation.x = -Math.PI / 2; scene.add(road);
+  camera = new THREE.PerspectiveCamera(30, W / H, .1, 500); const d = len * 2.3;
+  if (q.get('view') === 'side') { camera.position.set(0, len * .22, d * 1.1); camera.lookAt(0, len * .13, 0); }
+  else { camera.position.set(d * .7, len * .38, d * .8); camera.lookAt(0, len * .13, 0); }
+} else {
+  // street scene: P2 block (facade at z=0, sidewalk 0-4, road 4-14) with vehicles from street.json
+  const tex = await new THREE.TextureLoader().loadAsync('/outputs/base-facade.png'); tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.colorSpace = THREE.SRGBColorSpace;
+  tex.magFilter = THREE.NearestFilter; tex.minFilter = THREE.LinearMipmapLinearFilter; tex.anisotropy = 8; tex.repeat.set(3, 1);
+  const wall = new THREE.Mesh(new THREE.PlaneGeometry(48, 24), new THREE.MeshLambertMaterial({map: tex})); wall.position.set(24, 12, .03); scene.add(wall);
+  const box = (x, y, z, w, h, d, c) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), lam(c)); m.position.set(x, y, z); scene.add(m); };
+  box(24, 12, -7, 48, 24, 14, 0xc4beb2); box(24, 24.35, -7, 49, .7, 15, 0x344250);
+  for (const [x0, x1, h, c] of [[-60, 0, 21, 0xd2a878], [48, 108, 20, 0xc4beb2]]) { box((x0 + x1) / 2, h / 2, -7, x1 - x0, h, 14, c); box((x0 + x1) / 2, h + .35, -7, x1 - x0 + 1, .7, 15, 0x344250); }
+  box(34, -.05, 2, 220, .1, 4, 0xb7aea0); box(34, -.05, 16, 220, .1, 4, 0xb7aea0); box(34, -.06, 9, 220, .1, 10, 0x52535a);
+  for (let x = -90; x < 130; x += 6) box(x, 0, 9, 3, .02, .2, 0xe3dbc1);
+  const cfg = await (await fetch('/outputs/street.json')).json(), set = q.get('set') || 'A';
+  for (const c of cfg.vehicles) {
+    const meta = set === 'B' ? cfg.flipB[c.v] : false;
+    const v = await vehicle(`/outputs/${set}/${c.v}.glb`, c.yaw, !!meta); v.position.set(c.x, 0, c.z); scene.add(v);
+  }
+  camera = new THREE.PerspectiveCamera(75, W / H, .1, 1500);
+  const p = cfg.views[q.get('view')]; camera.position.set(...p.pos); camera.lookAt(...p.target);
+}
+renderer.render(scene, camera); window.done = true;
+</script>

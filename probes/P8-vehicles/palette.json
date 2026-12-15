@@ -1,0 +1,9 @@
+{
+  "_comment": "P8 vehicle palette: livery, glass, tyre, chrome, light colours. Several reuse cerea-vice props (carGlass 6f828f, tyre 293537) and the P2/P7 colours; the rest are lab-chosen vehicle liveries (BVG yellow, Trabant blue).",
+  "colours": [
+    {"id": "taxi_cream", "hex": "#e8dac1"}, {"id": "bvg_yellow", "hex": "#e3b94f"}, {"id": "white", "hex": "#f3eedf"}, {"id": "trabant_blue", "hex": "#7a9aab"},
+    {"id": "grey", "hex": "#c4beb2"}, {"id": "mid_grey", "hex": "#8d8f90"}, {"id": "slate", "hex": "#4c5a62"}, {"id": "tyre", "hex": "#293537"},
+    {"id": "glass", "hex": "#2f3d47"}, {"id": "glass_light", "hex": "#6f828f"}, {"id": "chrome", "hex": "#b0afae"}, {"id": "iron", "hex": "#2b2a28"},
+    {"id": "red", "hex": "#b5473a"}, {"id": "oxblood", "hex": "#7a4b3e"}, {"id": "moss", "hex": "#556a4a"}, {"id": "navy", "hex": "#3f5f86"}
+  ]
+}
