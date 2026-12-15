@@ -73,6 +73,36 @@ Two consequences for the format:
   (prompt + script + validator) as a Claude Code skill the game repo can
   install. Record the model and effort used, because they're part of the recipe.
 
+## What Astra brings (and doesn't)
+
+Astra here means **GPT-6.2 Astra** (`gpt-6.2-astra`) through Codex or the
+OpenAI API. Claude stays the default orchestrator. Give Astra an arm where
+image editing or inspection changes how we author the asset.
+
+| Astra can | Astra can't |
+| --- | --- |
+| Generate and edit raster images through the **GPT Image** tool, including reference-guided façade sheets, textures and decals. Script tiling, palette quantization and PNG export | Emit pixels directly from the reasoning model or guarantee seamless repeats, exact colours, UV alignment or correctly spelled signs from a prompt |
+| Write and run Three.js, Blender Python and canvas/SVG generators and inspect renders | Directly generate meshes, GLBs, rigs or animations. P1 still needs a builder or an image-to-3D tool |
+| Write procedural audio generators, mix samples, inspect spectrograms and run OGG encoders | Listen directly or generate environmental recordings. Separate speech models offer little for P4 |
+| Read text, screenshots, photographs, diagrams and texture sheets. Compare a windshield view against a reference and revise the source | Read raw audio or video natively, or generate video. Extract frames or use a separate tool for video inspection |
+| Emit schema-constrained JSON through Structured Outputs. Use function calling, shell commands, browser automation, Python, file search and image tools | Guarantee factual correctness through a schema. Check routes, turn order and palette membership in code |
+| Stream text and operate interactive authoring tools. Separate OpenAI Realtime models support live voice interaction | Act as a native live audiovisual model. All generation stays offline from the game's perspective |
+| Work through Codex on an eligible ChatGPT subscription or through a metered API. Run generated scripts locally | Run Astra locally or offline. No downloadable Astra weights. Subscription limits apply and API billing is separate |
+
+**Cost basis (December 2026).** [ChatGPT Plus](https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus)
+is $20/month. [Astra access](https://openai.com/index/introducing-gpt-6-2-astra-sol/)
+includes Codex on eligible Plus, Pro, Enterprise and Edu plans. Existing
+subscription capacity counts as $0 incremental spend. [Standard Astra API rates](https://developers.openai.com/api/docs/models/gpt-6.2-astra)
+per million tokens for short contexts are $8 input, $0.40 cached input and
+$40 output. [GPT Image](https://developers.openai.com/api/docs/guides/image-generation)
+is metered separately on the API. GPT-Image-2.6 costs $30 per million
+billable image output tokens plus inputs. Backlog caps assume subscription
+capacity for reasoning.
+
+Bake everything before delivery. The pack receives only JSON, PNG, GLB or
+OGG. Prompts, model calls, scripts and validators stay in the lab recipe.
+The owner's side-by-side screenshot decides the look.
+
 ## Probe format (replaces gates/metrics/benchmark protocol)
 
 1. Name the **slot** in the game (what ships, where).
