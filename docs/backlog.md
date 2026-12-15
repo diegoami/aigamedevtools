@@ -1,36 +1,35 @@
-# Backlog
+# Backlog — probes serving cerea-vice
 
-Status legend: `todo` → `in-progress` → `blocked` → `done` / `passed`.
-Effort in focused half-days (H). Budget = external API spend cap.
-Each task produces a testforma-style demo: `demos/D<NN>-<name>/` with
-WORKFLOWS.md, generate.sh, inputs/outputs, a built-around scene, RESULTS.md,
-and a gallery card.
+One probe = one game slot, one artifact, one verdict (`ship / keep / drop`).
+Effort in half-days (H). Budget = external spend; most probes are $0 (run on
+existing subscriptions or open weights). Full context: `docs/plan.md`.
 
-| ID | Demo (tool / set) | Deliverable | Effort | Budget | Status | Verdict |
-| --- | --- | --- | --- | --- | --- | --- |
-| L00 | Lab setup | Repo scaffold: `demos/`, `scripts/`, gallery `index.html` skeleton, results template | 0.5H | $0 | todo | — |
-| L01 | Benchmark set | 6 frozen master concepts (CHR-1…SPR-1) in `demos/_benchmark/` | 1H | <$2 | todo | — |
-| D01 | **Nano Banana 3** (Google direct, `gemini-nano-banana-3` v1beta) | Field-station scene (ENV-1): layer parallax, depth displacement (decode rainbow encoding first), normal-map relighting; CHR-1 turnaround with 10°/5%-landmark gating; **PROP-1 instrument image frozen for D02**. Offline test with networking disabled | 1.5H | <$3 | todo | — |
-| D01b | Provider comparison (parked until D01 closes) | Same prompts/settings/scoring on GPT Image 2, qwen-image (opt-in), NB Pro vs NB3 | 1H | <$5 | parked | — |
-| D02 | **Image-to-3D bake-off**: TRELLIS.2, Rodin 2.5, Tripo H3.1, Hunyuan3D 3.x, Meshy 7.1 (one fal key) | Turntable gallery: the frozen PROP-1 instrument image through all five, tri/texture/price/time labels; per-model adopt/pilot/pass | 1.5H | <$25 | todo | — |
-| D03 | **Game-ready pipeline**: Blender headless cleanup + Blender MCP | Prop-table scene assembled from cleaned/baked GLBs; decimate→bake→GLB→import-check script kept in `scripts/` | 1H | $0 | todo | — |
-| D04 | **Audio set**: Chatterbox + Kokoro (local), ACE-Step, Stable Audio Open, ElevenLabs pilot | Ambient page: generated music loop + 10 SFX + one voiced character line; local-vs-paid verdict per use | 1H | <$5 | todo | — |
-| D05 | **NPC brains**: Player2 (free) → NobodyWho (Godot/local) or LLMUnity | Talkable NPC: memory + structured output + voice in the gallery scene | 1H | $0 | todo | — |
-| D06 | **Motion**: Kimodo (Blender), Uthana, Mixamo baseline | Character viewer cycling 5 generated clips on one rig; hands/contact quality notes | 1H | <$5 | todo | — |
-| D07 | **Engine MCP loop**: godot-mcp / Unity-MCP / Unreal-MCP | Recorded agent run: generate → import → place → run; notes on where MCP beats scripts | 1H | $0 | todo | — |
-| D08 | Exploratory: HunyuanWorld/Marble/Skybox, PixelLab/Retro Diffusion, Idol splats | One ENV-1/SPR-1 artifact each; gallery cards only when a project needs them | 1H | <$5 | todo | — |
+| ID | Probe | Game slot | Approach | Effort | Budget | Status | Verdict |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| P1 | **Façade variety** | one street corner block, in-game style | A: LLM-written procedural generators (window grids, shutters, rooflines, palette.ts colors) vs B: image-to-3D low-poly building (TRELLIS.2/Tripo, decimated hard); side-by-side screenshot vs current boxes | 1H | A: $0 · B: <$2 | todo | — |
+| P2 | **Texture sheet** | façade/road surfaces on one block | palette-constrained tileable texture atlas (NB3 or local FLUX), committed as game asset; runtime-clean | 0.5H | <$1 | todo | — |
+| P3 | **Taxi request variety** | request list in a taxi shift | subscription LLM generates 50 structured requests matching TAXI.md schema → committed JSON, loaded like any data | 0.5H | $0 | todo | — |
+| P4 | **Ambience audio** | engine loop + town ambience + horn | Stable Audio Open / ACE-Step (open weights), committed as OGG | 0.5H | $0 | todo | — |
+| P5 | **Passenger walk** | passenger approaches + enters taxi | procedural bob vs Mixamo/Kimodo retarget on low-poly person — only if P1-P4 leave appetite | 1H | $0 | parked | — |
 
-Dependencies: L01 blocks everything. D01 → D02 (concepts). D02 → D03 (raw
-meshes). D03 → D06 (clean rigged-ready mesh) and D07. D04 → D05 (voice).
-D08 independent.
+## Contingent (revives only on a P-verdict)
 
-## Standing decisions needed
+| ID | Trigger | What |
+| --- | --- | --- |
+| C1 | P1 verdict = AI meshes win | image-to-3D bake-off (TRELLIS.2, Rodin, Tripo, Hunyuan3D, Meshy via one key) on a cerea-vice building brief |
+| C2 | P2 verdict = ship + want more | texture pipeline hardening: multi-block atlas, palette enforcement script |
+| C3 | P3 verdict = ship | bulk generation: districts-worth of requests/names/directions phrasing |
 
-1. **Target engine** for import checks (Godot / Unity / Unreal / Three.js) — picks D05/D07 variants.
-2. **GPU** — if ≥16GB locally, add a local TRELLIS.2 (ComfyUI) arm to D02 and Kimodo arm to D06.
-3. **Commercial intent** — if outputs may ship in a paid game, license=2 is a hard filter (drops Hunyuan3D 2.x weights and all free tiers early).
-4. **fal.ai key** — not on this machine (checked `~/.config/ai-keys.env`, env, projects); create at fal.ai/dashboard/keys, add as `export FAL_KEY=` to `~/.config/ai-keys.env`. Blocks D02, costs ~$0.15 to verify.
+## Parked (issue #1 thread has the record)
 
-## Verdict log
+- D01 NB3 field-station scene — scaffold kept in `demos/D01-nano-banana/`;
+  first-person low-poly 3D doesn't consume painterly raster scenes. NB3's
+  texture path lives on inside P2.
+- D01b provider comparison, benchmark sets, review machinery.
 
-Appended when each demo closes: `D<NN> — tool — adopt/pilot/pass — one line`.
+## Rules (three, not ten)
+
+1. State the game slot in one sentence or the probe doesn't start.
+2. Runtime-clean: everything committed to cerea-vice, game fetches nothing.
+3. Side-by-side screenshot against the existing world decides look —
+   no rubric, your eye is the metric.
