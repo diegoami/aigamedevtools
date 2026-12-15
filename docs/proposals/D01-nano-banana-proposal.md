@@ -57,6 +57,13 @@ foreshortening):
 
 **Google direct**, model pinned `gemini-nano-banana-3`, API v1beta.
 
+Owner's Google subscription ("agy") covers interactive concept exploration
+(Gemini app / AI Studio UI): seed-picking and master approval happen there at
+no marginal cost. The scripted pipeline still runs on the API — subscription
+quota doesn't extend to it (no free NB3 tier per the review) — so the frozen
+batch itself stays ~$0.50–$0.76 at 1K–2K. First check in AI Studio billing:
+whether the plan bundles any API credits.
+
 Pricing (Google's standard API pricing page, per review): no free NB3 tier;
 15 image outputs ≈ **$0.50 (1K) / $0.76 (2K) / $1.70 (4K)** before inputs and
 thinking — a layered split bills *every returned layer*, so the $3 cap
