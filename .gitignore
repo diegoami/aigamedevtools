@@ -1,3 +1,4 @@
 __pycache__/
 *.pyc
 node_modules/
+probes/P1-landmarks/outputs/B/raw/*.glb
