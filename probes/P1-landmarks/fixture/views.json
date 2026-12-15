@@ -1,0 +1,5 @@
+{
+  "fernsehturm":       {"hero": {"pos": [520, 210, 380], "target": [0, 170, 0], "fov": 38}, "street": {"pos": [0, 1.25, 420], "target": [0, 150, 0], "fov": 75}},
+  "brandenburger_tor": {"hero": {"pos": [75, 22, 95],   "target": [0, 12, 0],  "fov": 38}, "street": {"pos": [-18, 1.25, 85], "target": [0, 11, 0], "fov": 75}},
+  "siegessaeule":      {"hero": {"pos": [100, 50, 125], "target": [0, 32, 0],  "fov": 38}, "street": {"pos": [20, 1.25, 105], "target": [0, 33, 0], "fov": 75}}
+}
