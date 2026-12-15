@@ -1,8 +1,8 @@
 # aigamedevtools
 
-AI-tool probes for one customer: **[cerea-vice](https://github.com/diegoami/cerea-vice)**,
-the geography-first driving game. We no longer test tools in the abstract —
-each probe fills a named slot in that game (district identity, landmarks, textures,
+AI-tool probes for a new driving game (name/repo TBD): ETS2-style abstracted
+loadable place packs, navigation-learning core. We test tools, not full-fledged
+projects — each probe answers one tool question with a sample artifact (district
 requests, ambience) and is judged by whether it could ship there: right style
 (palette, flat-shaded, C64-ish), runtime-clean, and worth its cost.
 

@@ -1,11 +1,28 @@
-# Plan — the lab serves the cerea-vice reboot
+# Plan — the lab serves a new game (name TBD)
 
-**Customer:** [cerea-vice](https://github.com/diegoami/cerea-vice) — being
-rescoped (Dec 2026): **"learn Berlin by driving it"** — ETS2-style abstracted
-LoD maps (OSM-inspired, relative positions kept, accuracy pretense dropped),
-one detailed city first, navigation-learning core intact (signs, landmarks,
-compass, no GPS). Same stack: Three.js + TypeScript + Vite, code-built
-flat-shaded world, palette colors, zero runtime fetches.
+**Purpose of this lab:** test tooling — **not full-fledged projects**, the
+game or anything else. Deliverables here are: probe verdicts, sample
+artifacts in loadable content-pack form, and reusable recipes (scripts,
+prompts, pipelines). When a probe starts wanting to become a real feature,
+that's the tool graduating — the work moves out to a real repo and the
+verdict stays here.
+
+**Customer:** a **new project** (name/repo TBD) — not a rescope of
+cerea-vice, which stays as the demo it already is. The new game carries over
+the decided design:
+
+- ETS2-style abstracted LoD maps (OSM-inspired, relative positions kept,
+  accuracy pretense dropped) — "learn Berlin by driving it"
+- navigation-learning core intact: signs, landmarks, compass, no GPS
+- place-agnostic engine: towns, cities, regions are **loadable content
+  packs**; Berlin is the first city-LoD pack, NRW a future region pack;
+  no pack special-cased in engine code
+- presentable visual bar from day one (the lab exists to enforce this)
+
+**Prior art to borrow, not inherit:** cerea-vice's palette-driven
+flat-shaded style, canvas sign generation, loadable district JSON pattern,
+and its LLM-written-builders pipeline are references — each gets re-decided
+for the new project.
 
 ## The lesson that reshaped this plan (Dec 2026)
 
@@ -22,7 +39,7 @@ ship into the game.
 | --- | --- | --- |
 | **District identity** (Mitte ≠ Kreuzberg ≠ Prenzlauer Berg) | flat-shaded boxes, one palette | procedural district generators (LLM code) vs AI meshes vs district texture sheets? |
 | **Landmarks** (Fernsehturm, Brandenburg Gate, Siegessäule, …) | none | image-to-3D bake-off on 5–8 hero landmarks, decimated to low-poly — ideal workload: few objects, hero quality |
-| Map LoD abstraction (ring/radial/district from OSM) | real-place OSM pipeline | core engineering (LLM-assisted), lives in cerea-vice, not a lab probe |
+| Map LoD abstraction (ring/radial/district from OSM) | real-place OSM pipeline (prior art) | core engineering for the game project, not a lab probe |
 | Surface richness | zero textures | palette-constrained tileable façade sheets per district style |
 | Missions/audio | templated requests; no audio | LLM mission/request variety (committed data); open-weight ambience |
 | Passenger animation | People.ts (simple) | lowest priority |
