@@ -14,7 +14,8 @@ Slot facts taken from cerea-vice (read-only): façades are `CanvasTexture` tiles
 | A | Claude-written procedural drawing (Python/Pillow, hard-edged rects and polygons, no AA) | this session | Claude Sonnet 5.5, default effort, 1 draft + 1 fix |
 | B | Local FLUX.2 [klein] 4B, text-to-image only, no layout reference | open weights (Apache-2.0), RTX 4090 Laptop 16 GB, diffusers 0.43, bf16 + CPU offload, 4 steps, guidance 1.0, 768×1152 | 2 prompt rounds × 4 seeds; seed 2 of round 2 picked by Claude's critique |
 | B2 | Local FLUX.2 [klein] 4B fp8 **reference edit of A's sheet** (same job as C), headless through ComfyUI (stock template `image_flux2_klein_image_edit_4b_distilled`, `comfy/b2-api-workflow.json`), 4 steps, cfg 1, euler, ~7–21 s per run | open weights (Apache-2.0), RTX 4090 Laptop 16 GB, ComfyUI `d165b10`, torch 2.15 + cu132, run with `--disable-dynamic-vram` (default dynamic-VRAM manager `comfy-aimdo` 0.6.2 segfaulted on the first offload) | 1 prompt round (`prompts/B2-edit-r1.txt`), 6 runs: seeds 0–1 × {plain, circular-VAE, circular-VAE + latent roll}; plain seed 1 picked by best raw seam; same post-process as C |
-| B′ | NB3 | **not run**: no Google AI Studio API key on this machine, and a Gemini subscription is not API access. Handoff prompt ready: `prompts/B-nb3-handoff.md` | n/a |
+| NB3 | Nano Banana 3, Gemini API v1beta `generateContent`, 2:3 at 2K (1664×2496), key from `~/.config/ai-keys.env` | API (paid-tier project) | `modelVersion: gemini-nano-banana-3`; 3 edit runs of A's layout (`prompts/NB3-edit.txt`, the C r2 prompt without the tool instructions) + 2 text-only runs; edit-0 picked (all 3 near-identical); `gen/facade_nb3.py`, `outputs/NB3/usage-log.jsonl` |
+| B3 | Local FLUX.2 [klein] **9B** (bf16 file cast to fp8 on load), same ComfyUI edit workflow as B2 | open weights, HF token (gated repo) | 1 prompt (`prompts/B2-edit-r2.txt`, palette-aware), 3 seeds; seed 1 shown |
 | C | Codex CLI → `gpt-6.2-astra` (effort medium) → built-in GPT Image tool (`gpt-image-2` per the Codex image skill), reference = A's sheet ×2 | ChatGPT Pro subscription via Codex | 2 rounds (`prompts/C-edit-r1.md`, `-r2.md`); r2 used |
 | R | cerea-vice's shipped façade tile on the same wall | n/a | reference only, not an arm |
 
@@ -92,6 +93,20 @@ Claude's critique rounds (≤3 allowed):
 
 GPT Image output through Codex on a ChatGPT subscription: **unresolved**, I did not look up current OpenAI commercial-use terms for generated assets; check before adopting C. A is the owner's own work. Commercial use: A clear, B clear (open weights, Apache-2.0), C unresolved.
 
+## Addendum: NB3 and klein 9B (added after the verdict, same day)
+
+Why: the first pass substituted weaker models when a token was missing. With `HF_TOKEN` and a paid-tier `GOOGLE_API_KEY` configured, I ran both.
+
+| | Result |
+| --- | --- |
+| **NB3 edit** (3 runs, ~17–21 s each) | Best colour fidelity of the edit arms: the wall stays the palette's warm cream (35.7 % `wall`, vs 37 % for A), flat and restrained, 24/24 openings in place, no repair needed beyond the shared post-process. Ornament is **subtler than C's**: mouldings, brackets and a rusticated ground storey, but fewer bold surrounds. The three runs are near-identical, so it is stable. |
+| **NB3 text-only** (2 runs) | Same failure as FLUX text-only: a single freestanding building with a margin, not a repeat sheet. Good-looking, unusable as a tile without A's layout. |
+| **klein 9B edit** (3 seeds) | **Worse than 4B on colour**: the wall comes out ochre or blotched despite the prompt giving the cream hex (seed 0 blotchy, seeds 1–2 ochre). Layout kept (24/24). Not prompt-tuned beyond one round, so not a verdict on the model. |
+
+Measured palette share of the `wall` colour: A 37 %, C 31 %, **NB3 35.7 %**, B2 (4B) 2.8 % (pale), **B3 (9B) 10 % with 41 % `ochre`** (wrong wall colour). NB3's cost: **5 calls, 6,023 input + 8,400 image-output + 13,362 thinking tokens** (`outputs/NB3/usage-log.jsonl`). The dollar figure is not logged by the API; at the issue-#1 estimate of ≈ $0.05 per 2K image that is **≈ $0.25**, which is an estimate, check the Google billing page.
+
+Reading: for "edit A's layout, stay on the palette, stay restrained", **NB3 ≈ C ≈ A in look at driving distance**, with C the richest and NB3 the safest colour match. Local 4B/9B klein are free and fast but need colour handling that the hosted models do for free. This supports the existing verdict (A baseline, edit recipe kept): none of the added arms is a clear step up over C at close range or over A at 34 m.
+
 ## Local models, ComfyUI recipe (B2)
 
 ```bash
@@ -116,5 +131,5 @@ python3 gen/facade_c_post.py outputs/B2/raw/plain-seed1.png outputs/B2/facade.pn
 - **Adopted now:** arm A as the baseline façade sheet (`outputs/A/facade.png`, `gen/facade_a.py`, `outputs/layout.json`, `palette.json`).
 - **Kept, not adopted:** the reference-edit recipe, in two forms: C (Codex/Astra + GPT Image, `run_c.sh`, `prompts/C-edit-r2.md`, `gen/facade_c_post.py`) and B2 (local klein edit via ComfyUI, `gen/facade_b2_comfy.py`, `comfy/b2-api-workflow.json`). Revisit when a district probe (P0) needs more close-range character; B2 first needs a palette-aware prompt or colour matching for its pale wall.
 - **Dropped:** B (text-only generation as a repeat sheet) and the tiling nodes for edit mode.
-- **Not run:** NB3 (no API key; handoff in `prompts/B-nb3-handoff.md`).
+- **NB3 / klein 9B** were added later the same day, after tokens were configured; see the addendum. They did not change the verdict.
 - Not a `ship`, so no Claude Code skill was packaged.

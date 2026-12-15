@@ -15,10 +15,13 @@ ROOT = Path(__file__).resolve().parent.parent
 COMFY = Path.home() / "comfy-lab" / "ComfyUI"
 URL = "http://127.0.0.1:8188"
 
-def build(prompt, seed, image_name, vae_tile, roll_tile):
+MODELS = {"4b": ("flux-2-klein-4b-fp8.safetensors", "qwen_3_4b.safetensors"),
+          "9b": ("flux-2-klein-9b.safetensors", "qwen_3_8b_fp8mixed.safetensors")}   # bf16 file, cast to fp8 on load (the fp8 repo is a separate gate)
+
+def build(prompt, seed, image_name, vae_tile, roll_tile, size="4b"):
     g = {
-        "1": {"class_type": "UNETLoader", "inputs": {"unet_name": "flux-2-klein-4b-fp8.safetensors", "weight_dtype": "default"}},
-        "2": {"class_type": "CLIPLoader", "inputs": {"clip_name": "qwen_3_4b.safetensors", "type": "flux2", "device": "default"}},
+        "1": {"class_type": "UNETLoader", "inputs": {"unet_name": MODELS[size][0], "weight_dtype": "fp8_e4m3fn" if size == "9b" else "default"}},
+        "2": {"class_type": "CLIPLoader", "inputs": {"clip_name": MODELS[size][1], "type": "flux2", "device": "default"}},
         "3": {"class_type": "VAELoader", "inputs": {"vae_name": "flux2-vae.safetensors"}},
         "4": {"class_type": "LoadImage", "inputs": {"image": image_name}},
         "5": {"class_type": "ImageScaleToTotalPixels", "inputs": {"image": ["4", 0], "upscale_method": "nearest-exact", "megapixels": 1.5, "resolution_steps": 16}},
@@ -53,12 +56,12 @@ def post(path, body):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("out"); ap.add_argument("--seed", type=int, default=0)
-    ap.add_argument("--vae-tile", action="store_true"); ap.add_argument("--roll-tile", action="store_true")
+    ap.add_argument("--vae-tile", action="store_true"); ap.add_argument("--roll-tile", action="store_true"); ap.add_argument("--size", default="4b", choices=["4b", "9b"])
     ap.add_argument("--prompt", default=str(ROOT / "prompts" / "B2-edit-r1.txt")); a = ap.parse_args()
     shutil.copy(ROOT / "outputs" / "C" / "raw" / "ref-input.png", COMFY / "input" / "p2-ref-input.png")
-    graph = build(Path(a.prompt).read_text().strip(), a.seed, "p2-ref-input.png", a.vae_tile, a.roll_tile)
+    graph = build(Path(a.prompt).read_text().strip(), a.seed, "p2-ref-input.png", a.vae_tile, a.roll_tile, a.size)
     (ROOT / "comfy").mkdir(exist_ok=True)
-    (ROOT / "comfy" / "b2-api-workflow.json").write_text(json.dumps(graph, indent=1))
+    (ROOT / "comfy" / f"b2-api-workflow-{a.size}.json").write_text(json.dumps(graph, indent=1))
     t = time.time(); pid = post("/prompt", {"prompt": graph})["prompt_id"]
     while True:
         h = json.load(urllib.request.urlopen(f"{URL}/history/{pid}"))

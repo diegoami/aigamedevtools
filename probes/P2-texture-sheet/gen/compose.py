@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parent.parent
-LABEL = {"R": "R  cerea-vice current tile (reference)", "A": "A  Claude procedural", "B": "B  FLUX.2 klein text-only (local)", "B2": "B2  FLUX.2 klein edit of A (local, ComfyUI)", "B-nb3": "B  NB3", "C": "C  Astra + GPT Image"}
+LABEL = {"R": "R  cerea-vice current tile (reference)", "A": "A  Claude procedural", "B": "B  FLUX.2 klein text-only (local)", "B2": "B2  klein 4B edit of A (local, ComfyUI)", "B3": "B3  klein 9B edit of A (local, ComfyUI)", "NB3": "NB3  Nano Banana 3 edit of A (Gemini API)", "B-nb3": "B  NB3", "C": "C  Astra + GPT Image"}
 arms = sys.argv[1:] or ["R", "A", "B", "C"]
 try: font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 20)
 except OSError: font = ImageFont.load_default()
