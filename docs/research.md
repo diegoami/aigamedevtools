@@ -138,7 +138,20 @@ The pain point: "combat animations in opus... utterly useless" (u/BladenBranch)
 | Marble (World Labs) | persistent 3D worlds | promising | Text/image/video → editable world. |
 | Skybox AI | 360° skyboxes | proven | Quick environment wins. |
 
-## 10. The license trap (read before shipping anything)
+## 10. Evaluated & parked
+
+- **Kimi 3D Make** (K3.1 Pro, Oct 30 2026) — evaluated Dec 2026, not adopted.
+  Agent layer that drives Blender/CAD; its mesh generation is a Tripo plugin
+  billed to Kimi credits. Overlaps our D03 (Claude + Blender MCP, vendor
+  neutral) and can't replace Tripo in D02 (no 3D-gen API — web/chat only, so
+  not scriptable, opaque model version/settings). Its unique strength is
+  parametric/CAD (BenchCAD 92.7% self-reported) — irrelevant to our current
+  demos. K3.1 Pro weights are open either way. **Decision:** plan resigned;
+  revisit only if D02's winner is Tripo AND we end up hand-driving assets
+  through a chat UI at volume — then "bundled credits vs per-mesh API" is a
+  real cost question.
+
+## 11. The license trap (read before shipping anything)
 
 u/jonnygravity read the terms of 36 tools (132-point post, Oct 21 2026):
 **most free tiers can't go into a paid game, and some paid tiers can't either.**
