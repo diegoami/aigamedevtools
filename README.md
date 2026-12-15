@@ -2,11 +2,13 @@
 
 AI-tool probes for one customer: **[cerea-vice](https://github.com/diegoami/cerea-vice)**,
 the geography-first driving game. We no longer test tools in the abstract —
-each probe fills a named slot in that game (façade variety, textures, taxi
+each probe fills a named slot in that game (district identity, landmarks, textures,
 requests, ambience) and is judged by whether it could ship there: right style
 (palette, flat-shaded, C64-ish), runtime-clean, and worth its cost.
 
-Comes out of: sculpt/form (image-to-3D), a first overengineered lab plan,
+Customer rescope (Dec 2026): ETS2-style abstracted Berlin — "learn Berlin by
+driving it" — one detailed city, navigation-learning core kept. Comes out of:
+sculpt/form (image-to-3D), a first overengineered lab plan,
 and the Dec 2026 reset documented in `docs/plan.md` and issue #1.
 
 ## Contents

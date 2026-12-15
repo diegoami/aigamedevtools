@@ -1,10 +1,11 @@
-# Plan — the lab serves cerea-vice
+# Plan — the lab serves the cerea-vice reboot
 
-**Customer:** [cerea-vice](../link) — geography-first driving game, Three.js +
-TypeScript + Vite, first-person, low-poly flat-shaded world built entirely by
-code (`builders.ts`: boxes + palette Lambert materials), canvas-generated
-signs, **zero runtime asset fetches** (everything committed), C64/Amiga
-aesthetic per `VISION.md`.
+**Customer:** [cerea-vice](https://github.com/diegoami/cerea-vice) — being
+rescoped (Dec 2026): **"learn Berlin by driving it"** — ETS2-style abstracted
+LoD maps (OSM-inspired, relative positions kept, accuracy pretense dropped),
+one detailed city first, navigation-learning core intact (signs, landmarks,
+compass, no GPS). Same stack: Three.js + TypeScript + Vite, code-built
+flat-shaded world, palette colors, zero runtime fetches.
 
 ## The lesson that reshaped this plan (Dec 2026)
 
@@ -15,15 +16,20 @@ purpose. This plan inverts it: **a demo exists only when cerea-vice has a
 need for its output.** One need, one afternoon-ish, one artifact that could
 ship into the game.
 
-## What cerea-vice actually needs (from its own docs + code)
+## What the rebooted game actually needs (LoD-Berlin)
 
 | Need | Current state | Tool question |
 | --- | --- | --- |
-| Façade variety | flat-shaded boxes, palette-only | better procedural generators (LLM code) vs low-poly AI meshes (image-to-3D)? |
-| Surface richness | zero textures | palette-constrained tileable façade/road texture sheets (image gen)? |
-| Taxi request variety | templated | LLM-generated structured requests, committed as data (generation-time AI, runtime-clean)? |
-| Audio | none? | engine loop / town ambience from open audio tools, committed |
-| Passenger animation | People.ts (simple) | procedural bob vs mocap (Mixamo/Kimodo) — lowest priority |
+| **District identity** (Mitte ≠ Kreuzberg ≠ Prenzlauer Berg) | flat-shaded boxes, one palette | procedural district generators (LLM code) vs AI meshes vs district texture sheets? |
+| **Landmarks** (Fernsehturm, Brandenburg Gate, Siegessäule, …) | none | image-to-3D bake-off on 5–8 hero landmarks, decimated to low-poly — ideal workload: few objects, hero quality |
+| Map LoD abstraction (ring/radial/district from OSM) | real-place OSM pipeline | core engineering (LLM-assisted), lives in cerea-vice, not a lab probe |
+| Surface richness | zero textures | palette-constrained tileable façade sheets per district style |
+| Missions/audio | templated requests; no audio | LLM mission/request variety (committed data); open-weight ambience |
+| Passenger animation | People.ts (simple) | lowest priority |
+
+Berlin reference anchors for everything visual: Fernsehturm (north star),
+Ringbahn/Stadtring (circles), Spree (river), radial arteries, district
+style guide = the district-identity probe's target.
 
 ## Probe format (replaces gates/metrics/benchmark protocol)
 
