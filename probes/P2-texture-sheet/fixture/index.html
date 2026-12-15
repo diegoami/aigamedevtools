@@ -1,0 +1,59 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/fixture/node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+// Disposable P2 preview fixture: one façade wall on cerea-vice-like lighting. Not a game, not a renderer.
+import * as THREE from 'three';
+const q = new URLSearchParams(location.search);
+const texUrl = q.get('tex'), view = q.get('view') || 'inspect';
+const [rx, ry] = (q.get('repeat') || '3,1').split(',').map(Number);   // repeats across the 48 m x 24 m wall
+const [W, H] = (q.get('size') || '1280,720').split(',').map(Number);
+const aa = q.get('aa') !== '0';
+// cerea-vice palette.ts values
+const hex = {haze: 0xb3b6b4, sun: 0xffe6c0, sky: 0xfff0dc, bounce: 0x6f665a, verge: 0xb7aea0, road: 0x52535a, dash: 0xe3dbc1,
+  grey: 0xc4beb2, ochre: 0xd2a878, win: 0x4c5a62, roof: 0x344250};
+const renderer = new THREE.WebGLRenderer({antialias: aa, preserveDrawingBuffer: true});
+renderer.setPixelRatio(1); renderer.setSize(W, H, false); document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(hex.haze);
+if (view !== 'inspect') scene.fog = new THREE.Fog(hex.haze, 160, 1100);
+scene.add(new THREE.HemisphereLight(hex.sky, hex.bounce, 2.3));
+const sun = new THREE.DirectionalLight(hex.sun, 2); sun.position.set(-200, 300, 100); scene.add(sun);
+const lam = c => new THREE.MeshLambertMaterial({color: c});
+const box = (x, y, z, w, h, d, c) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), lam(c)); m.position.set(x, y, z); scene.add(m); return m; };
+
+const tex = await new THREE.TextureLoader().loadAsync(texUrl);
+tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.colorSpace = THREE.SRGBColorSpace;
+tex.magFilter = THREE.NearestFilter;                       // as cerea-vice paintedFacade()
+tex.minFilter = THREE.LinearMipmapLinearFilter; tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+tex.repeat.set(rx, ry);
+const WALL_W = 48, WALL_H = 24;
+const wall = new THREE.Mesh(new THREE.PlaneGeometry(WALL_W, WALL_H), new THREE.MeshLambertMaterial({map: tex}));
+wall.position.set(WALL_W / 2, WALL_H / 2, .03); scene.add(wall);   // 3 cm proud of the body: no z-fight
+// building body behind the wall + flat roof, neighbours with cerea-vice's "simple window" boxes
+box(WALL_W / 2, WALL_H / 2, -7, WALL_W, WALL_H, 14, hex.grey);
+box(WALL_W / 2, WALL_H + .35, -7, WALL_W + 1, .7, 15, hex.roof);
+function plain(x0, x1, z, h, color, facing) {              // facing +1: wall faces +z (street), -1: faces -z
+  const w = x1 - x0; box((x0 + x1) / 2, h / 2, z - facing * 7, w, h, 14, color); box((x0 + x1) / 2, h + .35, z - facing * 7, w + 1, .7, 15, hex.roof);
+  for (let y = 3; y < h - 1; y += 4) for (let x = x0 + 2.5; x < x1 - 1; x += 4.5) box(x, y, z + facing * .04, 1.4, 1.5, .06, hex.win);
+}
+if (view !== 'inspect') { plain(-60, 0, 0, 21, hex.ochre, 1); plain(WALL_W, WALL_W + 60, 0, 20, hex.grey, 1); }
+box(WALL_W / 2 + 10, -.2, 40, 400, .1, 160, 0x878479);       // town ground (palette.ground.town)
+// street: sidewalk 0-4, road 4-14, opposite sidewalk 14-18
+box(WALL_W / 2 + 10, -.05, 2, 220, .1, 4, hex.verge); box(WALL_W / 2 + 10, -.05, 16, 220, .1, 4, hex.verge);
+box(WALL_W / 2 + 10, -.06, 9, 220, .1, 10, hex.road);
+for (let x = -90; x < 130; x += 6) box(x, -.0, 9, 3, .02, .2, hex.dash);
+
+let camera;
+if (view === 'inspect') {                                  // orthographic, front-on, three repeats
+  camera = new THREE.OrthographicCamera(-WALL_W / 2, WALL_W / 2, WALL_H / 2, -WALL_H / 2, .1, 100);
+  camera.position.set(WALL_W / 2, WALL_H / 2, 40); camera.lookAt(WALL_W / 2, WALL_H / 2, 0);
+} else {
+  camera = new THREE.PerspectiveCamera(75, W / H, .1, 1500);   // cerea-vice CockpitCamera
+  if (view === 'approach') { camera.position.set(24, 1.25, 34); camera.lookAt(24, 10, 0); }       // T-junction: façade dead ahead, ~34 m
+  else if (view === 'across') { camera.position.set(30, 1.25, 12.5); camera.lookAt(18, 8, 0); } // opposite kerb, ~12 m off
+}
+renderer.render(scene, camera);
+window.done = true;
+</script>

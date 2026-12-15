@@ -1,0 +1,23 @@
+{
+  "_comment": "Palette for the P2 façade sheet. 'src' is where each colour comes from in cerea-vice (src/world/palette.ts, read-only). 'derived' colours are lab-made tints/shades of palette neighbours so one flat-shaded sheet can show relief; the game project should adopt or drop them.",
+  "colours": [
+    {"id": "wall",        "hex": "#dcc8a6", "src": "facades[1] cream"},
+    {"id": "wall_light",  "hex": "#ebdfc8", "src": "derived: wall +lift"},
+    {"id": "wall_shade",  "hex": "#bda987", "src": "derived: wall -lift"},
+    {"id": "ochre",       "hex": "#d2a878", "src": "facades[0] ochre"},
+    {"id": "terracotta",  "hex": "#ca9680", "src": "facades[2] terracotta"},
+    {"id": "stone",       "hex": "#a08b72", "src": "facadeTrim.plinth"},
+    {"id": "stone_dark",  "hex": "#7d6b58", "src": "derived: plinth -lift"},
+    {"id": "frame",       "hex": "#e8dac1", "src": "facadeTrim.frame"},
+    {"id": "glass",       "hex": "#2f3d47", "src": "facadeTrim.glass"},
+    {"id": "glass_light", "hex": "#4c5a62", "src": "facadeTrim.simpleWindow"},
+    {"id": "mullion",     "hex": "#c7b99b", "src": "facadeTrim.mullion"},
+    {"id": "iron",        "hex": "#2b2a28", "src": "facadeTrim.slat"},
+    {"id": "door",        "hex": "#463d35", "src": "paintedFacade door"},
+    {"id": "sign",        "hex": "#775a48", "src": "paintedFacade shop sign"},
+    {"id": "brass",       "hex": "#e3c584", "src": "paintedFacade door handle"},
+    {"id": "grey",        "hex": "#c4beb2", "src": "facades[3] grey stucco"}
+  ],
+  "sheet": {"width_px": 512, "height_px": 768, "px_per_m": 32, "width_m": 16, "height_m": 24,
+            "note": "Repeats horizontally (x) only; the bottom edge is the street level. cerea-vice uses 32 px/m too (128 px per 4 m)."}
+}
