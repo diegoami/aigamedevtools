@@ -12,19 +12,23 @@ Nano Banana, TRELLIS.2, Hunyuan3D, Tripo, Meshy, Rodin, audio, NPC brains.
 | --- | --- |
 | [`docs/research.md`](docs/research.md) | Curated tool list from r/aigamedev (Oct–Dec 2026), with pricing, licenses, source threads |
 | [`docs/plan.md`](docs/plan.md) | Demo/test-drive methodology, phases, decision rules |
-| [`docs/backlog.md`](docs/backlog.md) | Phased backlog: tasks, estimates, budgets, acceptance criteria |
-| [`docs/results-template.md`](docs/results-template.md) | Template every demo copies into `demos/<ID>/` |
+| [`docs/backlog.md`](docs/backlog.md) | Demo series backlog: D01–D08 + lab setup, estimates, budgets, verdicts |
+| [`docs/results-template.md`](docs/results-template.md) | Template every demo copies into its folder as `RESULTS.md` |
 
 ## Layout
 
 ```
+index.html       gallery: one card per demo, offline, testforma-style
 docs/            research, plan, backlog, results template
-demos/           one folder per test-drive, named after the backlog ID (D01, D02, ...)
-  D02-trellis2/
-    README.md    filled-in results doc
-    inputs/      prompts + reference images (fixed benchmark set)
-    outputs/     raw generator output, kept for comparison
-    game-ready/  cleaned/decimated/baked versions that actually imported
+demos/           one folder per demo, named after the backlog ID
+  _benchmark/    frozen master concepts (CHR-1, PROP-1, ... ) all demos share
+  D01-nano-banana/
+    WORKFLOWS.md handoffs: in → out → what joins the next demo
+    generate.sh  reruns the demo end to end (strict mode)
+    inputs/      prompts + reference images from _benchmark
+    outputs/     raw generated artifacts, committed
+    scene/       the built-around bit: small Three.js scene / page
+    RESULTS.md   numbers, renders, rubric, license quote, verdict
 scripts/         shared helpers (fal calls, Blender cleanup, import checks)
 ```
 

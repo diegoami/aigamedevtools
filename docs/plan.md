@@ -1,97 +1,67 @@
-# Plan: how we create demos and test-drive tools
+# Plan: per-tool demos, testforma-style
 
-## Goal
+Same shape as testforma's Field Station: **one demo per tool / tool set**, each
+a self-contained mini-project with real exports, a small experience built
+*around* the tool's output, reproducible `generate.sh`, and a results doc with
+the rubric + license verdict. A gallery `index.html` ties them together.
 
-Turn the r/aigamedev shortlist into evidence we can act on: for each candidate,
-a working demo in this repo, objective numbers, a license verdict, and a
-decision (adopt / pilot / pass) with integration notes for our projects.
+## Demo anatomy (every demo has exactly this)
 
-## Principles (taken from what worked on r/aigamedev)
+```
+demos/D01-nano-banana/
+  WORKFLOWS.md      # handoffs: what goes in, what comes out, how it joins the next step
+  generate.sh       # reruns the whole demo end to end (strict mode)
+  inputs/           # prompts + reference images (from the frozen benchmark set)
+  outputs/          # raw generated artifacts, committed
+  scene/            # the built-around bit: small Three.js scene / page using the outputs
+  RESULTS.md        # numbers, 5-angle renders, rubric /10, license quote, verdict
+```
 
-1. **Same inputs, every candidate.** A fixed benchmark set makes results
-   comparable (Patch.gg's method: same knight/chest/mech/sneaker through six
-   models).
-2. **Measure, don't vibe.** Record price, wall time, tri count, texture maps
-   and sizes, file size, and import success. Count them in Blender or the
-   engine, not from the vendor's UI.
-3. **Judge in-engine.** 5-angle lit renders + a real import into the target
-   engine. Never judge from one flat render.
-4. **License check is part of the demo, not an afterthought.** Quote the exact
-   term + URL + date. If commercial status is unresolved, the tool caps at
-   "pilot for internal demos only".
-5. **Timebox ruthlessly.** Hosted demos ≤ half a day. Local installs ≤ 1 day
-   and only when open weights are the point (cost, privacy, offline).
-6. **Keep the scripts.** Every demo leaves behind a runnable script so the
-   pipeline reruns when models update (the space moves monthly).
+The built-around bit is what separates a demo from a model output dump — each
+demo answers "what does this tool unlock in a game?" with something you can
+click, drag, or play in the browser gallery.
 
-## The benchmark set (Phase 0 defines it once, everything reuses it)
+## The demo series
 
-| Slot | Asset | Why |
-| --- | --- | --- |
-| CHR-1 | One humanoid character (hero quality) | stresses topology, rigging, animation |
-| PROP-1 | One hard-surface prop (chest / mech part) | stresses geometry detail |
-| PROP-2 | One organic prop (plant / creature) | stresses organic shapes |
-| TEX-1 | One tileable PBR material | texture-pipeline demos |
-| ENV-1 | One small environment vignette | world/skybox demos |
-| SPR-1 | One sprite character, 4 directions | 2D/pixel-art demos |
+| # | Tool / set | Built-around artifact | Depends on |
+| --- | --- | --- | --- |
+| D01 | **Nano Banana 3** (image) | Multiview lab: reference sheet + depth/normal maps driving a Three.js shader/parallax viewer | — |
+| D02 | **Image-to-3D bake-off** — TRELLIS.2, Rodin 2.5, Tripo H3.1, Hunyuan3D, Meshy via one fal key | Turntable gallery: same prop through every model, side by side, with tri/texture/price labels | D01 concepts |
+| D03 | **Game-ready pipeline** — Blender headless + Blender MCP | A small assembled scene (prop table) from cleaned/baked GLBs; import-check script | D02 winners |
+| D04 | **Audio set** — Chatterbox/Kokoro, ACE-Step, Stable Audio Open (+ ElevenLabs pilot) | Ambient scene: generated music loop, SFX, and a voiced character line, all in one page | — |
+| D05 | **NPC brains** — Player2 first, then NobodyWho/LLMUnity local | Talkable NPC in a browser/scene: memory, structured output, voice | D04 voice |
+| D06 | **Motion** — Kimodo, Uthana, Mixamo baseline | Character viewer cycling 5 generated clips on the same rig | D03 clean mesh |
+| D07 | **Engine MCP loop** — godot-mcp / Unity-MCP / Unreal-MCP | Agent closes the loop: generate → import → place → run, recorded | D03 |
+| D08 | Exploratory: worlds (HunyuanWorld/Marble/Skybox), pixel art (PixelLab), splats (Idol) | One ENV/SPR artifact each, added to gallery when a project needs them | — |
 
-Each slot gets a Nano Banana "master concept" image, approved once, kept in
-`demos/_benchmark/inputs/`. All demos branch from these — never regenerate
-per-demo, or comparisons rot.
+Sequencing rationale: D01 feeds D02 (everything consumes its concepts);
+D03 is the step every serious Reddit pipeline insists on; D04–D05 are the
+cheapest independent wins; D06 needs D03's clean mesh.
 
-## Scoring rubric (0–2 each, recorded in every results doc)
+## Method per demo (unchanged from the research)
 
-- **Quality**: does output look right at game camera distance?
-- **Game-readiness**: tri count, texture budget, import success, no manual fixing needed?
-- **Speed & cost**: wall time and $ per asset, at our expected batch sizes (~50–500 assets)?
-- **Pipeline fit**: scriptable via API/CLI? Fits our repo + engine?
-- **License**: commercial use clear? (2 = yes with quote, 1 = unresolved, 0 = no)
+1. Freeze inputs from the benchmark set — never regenerate per demo.
+2. Same inputs per candidate; record price, wall time, tris, textures, import.
+3. Judge in the built-around scene at game camera distance, 5 lit angles.
+4. License check with the vendor's exact quoted sentence + URL + date.
+5. Verdict (adopt / pilot / pass) written before starting the next demo; the
+   script stays so we rerun when models update.
 
-Verdicts: **adopt** (≥7/10 with license 2) → goes into a project;
-**pilot** (5–7) → second, bigger demo before deciding; **pass** (<5 or license 0
-for commercial use) → write down why.
+Rubric: Quality, Game-readiness, Speed & cost, Pipeline fit, License — 0–2
+each. ≥7 with license 2 → adopt; 5–7 → pilot; below or license 0 → pass.
 
-## Phases
+## Repo layout
 
-Ordered by (a) leverage — image models feed everything — and (b) cheap wins
-first. Phase 2 is the direct successor of our sculpt/form experiment.
+```
+index.html            gallery: one card per demo, offline, like testforma
+demos/<ID-name>/      per-demo anatomy above
+demos/_benchmark/     frozen CHR-1 / PROP-1 / PROP-2 / TEX-1 / ENV-1 / SPR-1
+scripts/              shared fal helpers, Blender cleanup, import checks
+docs/                 research.md (tool list), backlog.md, this file
+```
 
-- **Phase 0 — Lab setup** (repo, benchmark set, rubric, scripts skeleton)
-- **Phase 1 — Image generation baseline**: Nano Banana 3 (concept, multiview
-  sheet, layer split, depth/normal map, transparent cutout). Everything later
-  consumes these outputs.
-- **Phase 2 — Image-to-3D bake-off**: TRELLIS.2, Rodin 2.5, Tripo H3.1,
-  Hunyuan3D 3.1 Pro / 3.6, Meshy 7.1 — one fal key, same inputs, Patch.gg-style
-  comparison table. Optional local arm: TRELLIS.2 via ComfyUI if we have ≥16GB.
-- **Phase 3 — Game-ready pipeline**: Blender headless cleanup script + Blender
-  MCP; decimate, bake normals from hi-poly, UV, GLB, import check. This phase
-  turns Phase 2's raw meshes into shippable assets — the step every Reddit
-  pipeline insists on.
-- **Phase 4 — Audio** (cheapest wins, no 3D dependency): Chatterbox/Kokoro
-  local TTS, ElevenLabs, ACE-Step music, Stable Audio Open SFX.
-- **Phase 5 — NPC brains**: Player2 (free, no keys) → NobodyWho (local Godot)
-  / LLMUnity (local Unity) → Convai if we need polish.
-- **Phase 6 — Motion**: Kimodo Blender plugin, Uthana, Meshy auto-rig + anim,
-  Mixamo fallback. Depends on Phase 3 (need a clean rigged-ready mesh).
-- **Phase 7 — Agent loop**: engine MCP server for our main project + automated
-  import checks; optionally ML-Agents smoke-test bots.
-- **Phase 8 — Exploratory**: HunyuanWorld / Marble / Skybox, pixel-art tools
-  (PixelLab, Retro Diffusion), splats (Idol) — only when a project actually
-  needs them.
+## Budget & effort
 
-## Cost envelope
-
-Patch.gg's numbers let us budget precisely: a full Phase 2 bake-off is ~$3–5
-per benchmark asset at list price; the whole phase across 5 slots with reruns
-fits in **~$25**. Phase 1 concepts: ~$0.15/image, **<$5** total. Phases 4–7 are
-mostly free/open-weight; ElevenLabs/Convai pilots capped at a few dollars of
-credits. Hard cap per demo: **$10** unless we decide to scale a winner.
-
-## What "done" means for a phase
-
-Every demo folder contains: filled results doc (rubric scores, numbers,
-license quote, verdict), the runnable script, inputs, raw outputs, and the
-game-ready artifact that passed the import check. Phase close-out appends a
-one-line verdict row to the table in `docs/backlog.md` and, for adopted tools,
-an integration note describing exactly how a project uses it (API snippet,
-where files land, regeneration command).
+Hosted demos ≤ half a day each, $10 hard cap per demo (Phase 2 bake-off ~$25
+total at fal list prices; D01 concepts <$5; D04–D05 mostly free/open-weight).
+Local arms (TRELLIS.2 ComfyUI, Kimodo) only where open weights are the point.
