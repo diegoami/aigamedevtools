@@ -1,0 +1,6 @@
+{
+  "_comment": "P7 palettes. 'signs' = the P2 façade palette plus 5 lab-chosen sign accents (cerea-vice keeps sign colours in its builders, not palette.ts). 'people' = the colours of cerea-vice src/world/People.ts createPerson() (shirts, skins, hair, trousers, shoes).",
+  "signs": ["#dcc8a6","#ebdfc8","#bda987","#d2a878","#ca9680","#a08b72","#7d6b58","#e8dac1","#2f3d47","#4c5a62","#c7b99b","#2b2a28","#463d35","#775a48","#e3c584","#c4beb2",
+            "#f3eedf","#b5473a","#4f7a52","#3f5f86","#e3b94f"],
+  "people": ["#5f8193","#a26754","#7f6a8a","#9c875a","#d1ab88","#b78562","#98694c","#473b32","#756148","#312f2d","#344451","#302f2b"]
+}

@@ -1,0 +1,118 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/fixture/node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+// Disposable P2 preview fixture: one façade wall on cerea-vice-like lighting. Not a game, not a renderer.
+import * as THREE from 'three';
+const q = new URLSearchParams(location.search);
+const texUrl = q.get('tex'), view = q.get('view') || 'inspect';
+const [rx, ry] = (q.get('repeat') || '3,1').split(',').map(Number);   // repeats across the 48 m x 24 m wall
+const [W, H] = (q.get('size') || '1280,720').split(',').map(Number);
+const aa = q.get('aa') !== '0';
+const signsDir = q.get('signs'), peopleMode = q.get('people') || 'none', withCars = q.get('cars') === '1', streetUrl = q.get('street');
+// cerea-vice palette.ts values
+const hex = {haze: 0xb3b6b4, sun: 0xffe6c0, sky: 0xfff0dc, bounce: 0x6f665a, verge: 0xb7aea0, road: 0x52535a, dash: 0xe3dbc1,
+  grey: 0xc4beb2, ochre: 0xd2a878, win: 0x4c5a62, roof: 0x344250};
+const renderer = new THREE.WebGLRenderer({antialias: aa, preserveDrawingBuffer: true});
+renderer.setPixelRatio(1); renderer.setSize(W, H, false); document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(hex.haze);
+if (view !== 'inspect') scene.fog = new THREE.Fog(hex.haze, 160, 1100);
+scene.add(new THREE.HemisphereLight(hex.sky, hex.bounce, 2.3));
+const sun = new THREE.DirectionalLight(hex.sun, 2); sun.position.set(-200, 300, 100); scene.add(sun);
+const lam = c => new THREE.MeshLambertMaterial({color: c});
+const box = (x, y, z, w, h, d, c) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), lam(c)); m.position.set(x, y, z); scene.add(m); return m; };
+
+const tex = await new THREE.TextureLoader().loadAsync(texUrl);
+tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.colorSpace = THREE.SRGBColorSpace;
+tex.magFilter = THREE.NearestFilter;                       // as cerea-vice paintedFacade()
+tex.minFilter = THREE.LinearMipmapLinearFilter; tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+tex.repeat.set(rx, ry);
+const WALL_W = 48, WALL_H = 24;
+const wall = new THREE.Mesh(new THREE.PlaneGeometry(WALL_W, WALL_H), new THREE.MeshLambertMaterial({map: tex}));
+wall.position.set(WALL_W / 2, WALL_H / 2, .03); scene.add(wall);   // 3 cm proud of the body: no z-fight
+// building body behind the wall + flat roof, neighbours with cerea-vice's "simple window" boxes
+box(WALL_W / 2, WALL_H / 2, -7, WALL_W, WALL_H, 14, hex.grey);
+box(WALL_W / 2, WALL_H + .35, -7, WALL_W + 1, .7, 15, hex.roof);
+function plain(x0, x1, z, h, color, facing) {              // facing +1: wall faces +z (street), -1: faces -z
+  const w = x1 - x0; box((x0 + x1) / 2, h / 2, z - facing * 7, w, h, 14, color); box((x0 + x1) / 2, h + .35, z - facing * 7, w + 1, .7, 15, hex.roof);
+  for (let y = 3; y < h - 1; y += 4) for (let x = x0 + 2.5; x < x1 - 1; x += 4.5) box(x, y, z + facing * .04, 1.4, 1.5, .06, hex.win);
+}
+if (view !== 'inspect') { plain(-60, 0, 0, 21, hex.ochre, 1); plain(WALL_W, WALL_W + 60, 0, 20, hex.grey, 1); }
+box(WALL_W / 2 + 10, -.2, 40, 400, .1, 160, 0x878479);       // town ground (palette.ground.town)
+// street: sidewalk 0-4, road 4-14, opposite sidewalk 14-18
+box(WALL_W / 2 + 10, -.05, 2, 220, .1, 4, hex.verge); box(WALL_W / 2 + 10, -.05, 16, 220, .1, 4, hex.verge);
+box(WALL_W / 2 + 10, -.06, 9, 220, .1, 10, hex.road);
+for (let x = -90; x < 130; x += 6) box(x, -.0, 9, 3, .02, .2, hex.dash);
+
+
+// ---------- P7 street life ----------
+const hexn = h => parseInt(h.slice(1), 16);
+const SHIRT = [0x5f8193, 0xa26754, 0x7f6a8a, 0x9c875a], SKIN = [0xd1ab88, 0xb78562, 0x98694c], HAIR = [0x473b32, 0x756148, 0x312f2d];
+const billboards = [];
+if (streetUrl) {
+  const street = await (await fetch(streetUrl)).json();
+  const layout = await (await fetch('/outputs/layout.json')).json();
+  if (signsDir) {                                           // one sign per shopfront fascia board, across the 3 repeats
+    const shops = layout.openings.filter(o => o.type === 'shopfront').sort((a, b) => a.x0 - b.x0);
+    let n = 0;
+    for (let r = 0; r < 3; r++) for (const o of shops) {
+      const [x0, y0, x1, y1] = o.fascia, t = await new THREE.TextureLoader().loadAsync(`${signsDir}/sign-${n % 9}.png`); n++;
+      t.colorSpace = THREE.SRGBColorSpace; t.magFilter = THREE.NearestFilter; t.anisotropy = 8;
+      const m = new THREE.Mesh(new THREE.PlaneGeometry((x1 - x0) / 32, (y1 - y0) / 32), new THREE.MeshLambertMaterial({map: t}));
+      m.position.set(r * 16 + (x0 + x1) / 64, (768 - (y0 + y1) / 2) / 32, .07); scene.add(m);
+    }
+  }
+  if (withCars) for (const c of street.cars) {
+    const T = street.car_types[c.type], paint = hexn(street.paints[c.paint]), g = new THREE.Group();
+    const part = (w, h, d, x, y, z, col) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), lam(col)); m.position.set(x, y, z); g.add(m); };
+    part(T.length, T.body_h, T.width, 0, .3 + T.body_h / 2, 0, paint);
+    part(T.cabin_len, T.cabin_h, T.width * .92, T.cabin_off, .3 + T.body_h + T.cabin_h / 2, 0, paint);
+    part(T.cabin_len - .25, T.cabin_h * .55, T.width * .95, T.cabin_off, .3 + T.body_h + T.cabin_h * .55, 0, 0x6f828f);   // glass band
+    if (T.roof_sign) part(.7, .18, .26, T.cabin_off, .3 + T.body_h + T.cabin_h + .09, 0, 0xe3c584);
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
+      const w = new THREE.Mesh(new THREE.CylinderGeometry(.33, .33, .24, 10), lam(0x293537)); w.rotation.x = Math.PI / 2;
+      w.position.set(sx * T.length * .33, .33, sz * (T.width / 2 - .08)); g.add(w);
+    }
+    g.position.set(c.x, 0, c.z); g.rotation.y = c.yaw; scene.add(g);
+  }
+  if (peopleMode === 'a') for (const p of street.people) {   // port of cerea-vice People.ts createPerson (standing)
+    const g = new THREE.Group(), shirt = SHIRT[p.shirt], skin = SKIN[p.skin], hair = HAIR[p.hair], hip = .82, shoulder = hip + .52, headY = shoulder + .29;
+    const part = (w, h, d, x, y, z, col) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), lam(col)); m.position.set(x, y, z); g.add(m); return m; };
+    part(.46, .55, .26, 0, hip + .25, 0, shirt); part(.43, .18, .29, 0, hip - .04, 0, 0x344451); part(.13, .13, .14, 0, shoulder + .08, 0, skin);
+    const head = new THREE.Mesh(new THREE.IcosahedronGeometry(.205, 1), lam(skin)); head.scale.set(.84, 1.12, .85); head.position.y = headY; g.add(head);
+    part(.31, .12, .29, 0, headY + .15, .025, hair);
+    for (const side of [-1, 1]) {
+      const sl = part(.17, .31, .24, side * .27, shoulder - .13, 0, shirt); sl.rotation.z = side * .12;
+      part(.13, .25, .14, side * .29, shoulder - .36, 0, skin); part(.18, .72, .22, side * .115, .41, 0, 0x344451); part(.21, .15, .35, side * .115, .08, -.065, 0x302f2b);
+    }
+    g.position.set(p.x, 0, p.z); g.rotation.y = Math.PI + (hash(p.id) % 5 - 2) * .6; scene.add(g);
+  }
+  if (peopleMode === 'b') {                                   // billboards: cut-out sprites, always facing the camera (yaw only)
+    const meta = await (await fetch('/outputs/B/people/people.json')).json();
+    for (const [i, p] of street.people.entries()) {
+      const s = meta[i % meta.length], t = await new THREE.TextureLoader().loadAsync('/outputs/B/people/' + s.file);
+      t.colorSpace = THREE.SRGBColorSpace; t.magFilter = THREE.NearestFilter;
+      const h = 1.75, w = h * s.w / s.h;
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({map: t, alphaTest: .5, side: THREE.DoubleSide}));
+      m.position.set(p.x, h / 2, p.z); scene.add(m); billboards.push(m);
+    }
+  }
+}
+function hash(s) { let h = 0; for (const c of s) h = (Math.imul(h, 31) + c.charCodeAt(0)) >>> 0; return h; }
+
+let camera;
+if (view === 'inspect') {                                  // orthographic, front-on, three repeats
+  camera = new THREE.OrthographicCamera(-WALL_W / 2, WALL_W / 2, WALL_H / 2, -WALL_H / 2, .1, 100);
+  camera.position.set(WALL_W / 2, WALL_H / 2, 40); camera.lookAt(WALL_W / 2, WALL_H / 2, 0);
+} else {
+  camera = new THREE.PerspectiveCamera(75, W / H, .1, 1500);   // cerea-vice CockpitCamera
+  if (view === 'approach') { camera.position.set(24, 1.25, 34); camera.lookAt(24, 10, 0); }       // T-junction: façade dead ahead, ~34 m
+  else if (view === 'drive') { camera.position.set(-3, 1.3, 8.6); camera.lookAt(22, 3.0, 1.5); }  // driving along the block, façade on the left
+  else if (view === 'across') { camera.position.set(30, 1.25, 12.5); camera.lookAt(18, 8, 0); } // opposite kerb, ~12 m off
+}
+for (const b of billboards) b.rotation.y = Math.atan2(camera.position.x - b.position.x, camera.position.z - b.position.z);
+renderer.render(scene, camera);
+window.done = true;
+</script>
