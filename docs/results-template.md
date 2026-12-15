@@ -1,37 +1,38 @@
-# D<NN> — <Tool / demo name>
+# P<N> — <probe name>
 
-- **Backlog ID:** D<NN> · **Phase:** <n> · **Date:** YYYY-MM-DD
-- **Slot(s) used:** CHR-1 / PROP-1 / PROP-2 / TEX-1 / ENV-1 / SPR-1
-- **Access:** API / local / plugin — endpoint or repo, model version, settings
+- **Tool question (one sentence):** ...
+- **Game slot:** what ships, where
+- **Date:** YYYY-MM-DD
 
-## What we ran
+## Arms
+
+| Arm | Tool | Access | Model / version + settings (Claude: model + effort) |
+| --- | --- | --- | --- |
+| A | | subscription / API / local | |
+| B | | | |
+
+## Recipe
 
 ```bash
-# the exact command / script that produced the outputs
+# the exact command / script / prompt file that regenerates the artifacts
 ```
 
-## Numbers
+Artifacts in `outputs/`, in pack-loadable form (parameter JSON or baked
+PNG/GLB/OGG, no engine code).
 
-| Slot | Price | Wall time | Tris | Textures | File size | Import OK? |
-| --- | --- | --- | --- | --- | --- | --- |
-| CHR-1 | | | | | | |
+## Side-by-side
 
-## Renders
+Screenshots from cerea-vice `tools/capture-views.mjs` (same poses for every
+arm, next to the reference). Include Claude's critique rounds if run, and
+the palette stats from the script.
 
-(5 angles, sun + shadows + floor; paths under `outputs/renders/`)
+## Cost
 
-## Rubric (0–2 each)
+| Arm | Spend ($) | Wall time | Iterations | Imports cleanly? |
+| --- | --- | --- | --- | --- |
+| A | | | | |
 
-| Criterion | Score | Why |
-| --- | --- | --- |
-| Quality | | |
-| Game-readiness | | |
-| Speed & cost | | |
-| Pipeline fit | | |
-| License | | |
-| **Total /10** | | |
-
-## License check
+## License
 
 > "exact vendor sentence" — URL, accessed YYYY-MM-DD
 
@@ -39,10 +40,5 @@ Commercial use: clear / unresolved / no.
 
 ## Verdict
 
-**adopt / pilot / pass** — one paragraph: where it wins, where it fails,
-whether it goes into a project and how (integration note with API snippet,
-file layout, regeneration command) or why we're dropping it.
-
-## Follow-ups
-
-- [ ] ...
+**ship / keep / drop** — one paragraph: which arm, why, and on `ship` the
+skill or script the game repo should adopt.
