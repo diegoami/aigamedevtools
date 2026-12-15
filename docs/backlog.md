@@ -10,8 +10,9 @@ and a gallery card.
 | --- | --- | --- | --- | --- | --- | --- |
 | L00 | Lab setup | Repo scaffold: `demos/`, `scripts/`, gallery `index.html` skeleton, results template | 0.5H | $0 | todo | — |
 | L01 | Benchmark set | 6 frozen master concepts (CHR-1…SPR-1) in `demos/_benchmark/` | 1H | <$2 | todo | — |
-| D01 | **Nano Banana 3** | Multiview lab: concept → reference sheet → cutout/layer split → depth+normal maps; Three.js parallax/shader viewer of the maps. API quirks noted (no temperature, `thinking_level`, 300s timeouts) | 1H | <$5 | todo | — |
-| D02 | **Image-to-3D bake-off**: TRELLIS.2, Rodin 2.5, Tripo H3.1, Hunyuan3D 3.x, Meshy 7.1 (one fal key) | Turntable gallery: same prop through all five, tri/texture/price/time labels; per-model adopt/pilot/pass | 1.5H | <$25 | todo | — |
+| D01 | **Nano Banana 3** (Google direct, `gemini-nano-banana-3` v1beta) | Field-station scene (ENV-1): layer parallax, depth displacement (decode rainbow encoding first), normal-map relighting; CHR-1 turnaround with 10°/5%-landmark gating; **PROP-1 instrument image frozen for D02**. Offline test with networking disabled | 1.5H | <$3 | todo | — |
+| D01b | Provider comparison (parked until D01 closes) | Same prompts/settings/scoring on GPT Image 2, qwen-image (opt-in), NB Pro vs NB3 | 1H | <$5 | parked | — |
+| D02 | **Image-to-3D bake-off**: TRELLIS.2, Rodin 2.5, Tripo H3.1, Hunyuan3D 3.x, Meshy 7.1 (one fal key) | Turntable gallery: the frozen PROP-1 instrument image through all five, tri/texture/price/time labels; per-model adopt/pilot/pass | 1.5H | <$25 | todo | — |
 | D03 | **Game-ready pipeline**: Blender headless cleanup + Blender MCP | Prop-table scene assembled from cleaned/baked GLBs; decimate→bake→GLB→import-check script kept in `scripts/` | 1H | $0 | todo | — |
 | D04 | **Audio set**: Chatterbox + Kokoro (local), ACE-Step, Stable Audio Open, ElevenLabs pilot | Ambient page: generated music loop + 10 SFX + one voiced character line; local-vs-paid verdict per use | 1H | <$5 | todo | — |
 | D05 | **NPC brains**: Player2 (free) → NobodyWho (Godot/local) or LLMUnity | Talkable NPC: memory + structured output + voice in the gallery scene | 1H | $0 | todo | — |

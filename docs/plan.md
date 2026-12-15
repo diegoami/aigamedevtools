@@ -25,8 +25,8 @@ click, drag, or play in the browser gallery.
 
 | # | Tool / set | Built-around artifact | Depends on |
 | --- | --- | --- | --- |
-| D01 | **Nano Banana 3** (image) | Multiview lab: reference sheet + depth/normal maps driving a Three.js shader/parallax viewer | — |
-| D02 | **Image-to-3D bake-off** — TRELLIS.2, Rodin 2.5, Tripo H3.1, Hunyuan3D, Meshy via one fal key | Turntable gallery: same prop through every model, side by side, with tri/texture/price labels | D01 concepts |
+| D01 | **Nano Banana 3** (image, Google direct) | Field-station scene: layer parallax + depth displacement + normal-map relighting; CHR-1 turnaround; **PROP-1 = CHR-1's surveying instrument, exported as the frozen baseline image for D02** | — |
+| D02 | **Image-to-3D bake-off** — TRELLIS.2, Rodin 2.5, Tripo H3.1, Hunyuan3D, Meshy via one fal key | Turntable gallery: the PROP-1 instrument image through every model, side by side, with tri/texture/price labels; multiview scored separately where supported | D01 |
 | D03 | **Game-ready pipeline** — Blender headless + Blender MCP | A small assembled scene (prop table) from cleaned/baked GLBs; import-check script | D02 winners |
 | D04 | **Audio set** — Chatterbox/Kokoro, ACE-Step, Stable Audio Open (+ ElevenLabs pilot) | Ambient scene: generated music loop, SFX, and a voiced character line, all in one page | — |
 | D05 | **NPC brains** — Player2 first, then NobodyWho/LLMUnity local | Talkable NPC in a browser/scene: memory, structured output, voice | D04 voice |

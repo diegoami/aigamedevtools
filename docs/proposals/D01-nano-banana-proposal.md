@@ -1,114 +1,92 @@
 # D01 proposal — Nano Banana demo
 
-Status: draft for review. Reviewer prompt at the bottom (paste into any model).
+Status: **approved with revisions** — review posted in
+[issue #1](https://github.com/diegoami/aigamedevtools/issues/1); revisions
+folded in below. Reviewer prompt kept at the bottom for reference.
 
-## Context
+## What the demo is (post-review)
 
-- Goal: first demo of the aigamedevtools lab, testforma-style: one tool, one
-  self-contained demo folder, a small built-around Three.js scene, published
-  on GitHub Pages (single repo, relative paths, works offline).
-- Tool under test: **Nano Banana 3** (`gemini-nano-banana-3`, launched
-  2026-12-08) and/or **Nano Banana Pro**. Image model — no mesh output. New
-  capabilities relevant here: transparent PNG, **layer splits**,
-  **dense perception maps** (depth, surface normals, segmentation), SVG out,
-  upscale. Tuned via `thinking_level` + `image_size` (no temperature/seed).
-  Multi-layer/high-thinking 4K calls can take minutes (300s timeouts).
-- Budget: ~$3 cap for this demo (NB Pro was $0.15/image in Patch.gg's Nov
-  test; NB3 price unconfirmed — first call pins it).
-- Outputs of this demo feed D02 (image-to-3D bake-off), so whatever we build
-  must also produce clean multi-view reference images of one character.
+One **field station** scene (ENV-1) carrying three interaction modes, plus
+the character turnaround that feeds D02:
 
-## Candidate designs
+1. **Layered parallax** — bg/mid/fg transparent layers (Google documents 3–6
+   full-canvas layers per split; verify base is opaque, foreground layers
+   have usable alpha)
+2. **Depth displacement** — fly-through of the painting; must decode Google's
+   nonlinear depth encoding before displacing
+3. **Normal-map relighting** — NB3 surface normals drive a movable light
 
-### A — "Living painting" 2.5D scene (recommended core)
+CHR-1 (asymmetric outfit, distinctive silhouette) carries a surveying
+instrument that doubles as **PROP-1**: its clean, isolated image is the
+frozen common baseline that D02 runs through all five image-to-3D models.
+Multiview scoring happens separately, only where supported.
 
-One environment vignette (e.g., alpine survey post — matches testforma's
-Field Station identity). Then:
+Turnaround: views generated from the one approved master, sheet assembled
+locally. "Left" defined from the character's perspective; three-quarter angle
+specified numerically.
 
-1. **Layer split**: bg / midground / foreground as transparent PNGs → Three.js
-   composites with mouse-move parallax.
-2. **Depth displacement**: same scene + its depth map → displaced plane, slow
-   camera fly-through. Toggle between the two modes on one page.
+**Follow-up (parked, issue #1 discussion):** inspection game — flashlight
+relights via surface normals, segmentation masks make instruments clickable,
+transparent cutouts populate an inventory. Also parked: **D01b** provider
+comparison (GPT Image 2 transparency is preview-only support; qwen-image
+opt-in; prompts/settings/scoring saved from D01 to reuse).
 
-Proves: layer + perception-map outputs are usable as *game* inputs (parallax
-backgrounds, 2.5D levels). Instantly gallery-worthy. Testable numbers:
-depth-map edge agreement with RGB (we measure, e.g., gradient correlation),
-layer cleanliness (fringe/halo pixels at cutout edges), cost/time per image.
+## Metrics (revised by review)
 
-### B — Character turnaround studio (recommended section, feeds D02)
+Depth map (annotate the source image *before* seeing the map; decode the
+rainbow encoding before scoring — RGB gradient correlation rejected, it
+rewards copying paint and shadows):
 
-One approved master character → 4-view sheet (front / left / back / 3-4).
-Research claim to verify: generated side views drift 25°+ off the requested
-angle; some left/right swaps. We check views against each other (silhouette
-IoU), regen from master what fails, and hand the approved views to D02.
-Built-around: turnaround viewer + D02's mesh turntable beside the sheet.
+- Near/far ordering correct on ≥18/20 unambiguous point pairs
+- Boundary F1 ≥ 0.75 within 3px at 1K on annotated occlusion edges
+- No tearing/exposed holes on a fixed camera sweep; save frames at both
+  extremes
 
-### C — Style-locked asset brancher (alternative)
+Turnaround gating (silhouette IoU rejected — penalizes legitimate
+foreshortening):
 
-One master → 8–10 variants in 1–2 hops with explicit "keep clauses" (same
-character, new pose/outfit/item). Tests the community pain point: long edit
-chains soften quality, style drifts across sessions. Built-around: asset-sheet
-explorer toggling variants in a scene. Highest *research* value (answers "can
-we build a consistent asset pack with this?"), least visually dramatic.
+- Each view within ~10° of target, no mirrored details
+- Normalized landmark heights within 5% in a fixed pose
+- Complete silhouette, consistent framing, clean background, equipment
+  unchanged
+- ≤2 retries per failed view within budget; rejected views recorded; a
+  failed sheet is withheld from multiview use — the PROP-1 single-image
+  benchmark proceeds regardless
 
-### D — SVG output footnote
+## API routing (decided)
 
-NB3 emits SVG — a wayfinding plate / UI icon set composited into a Three.js
-scene (testforma's Clipen plate, but AI-generated). Cheap; only as a small
-extra section, not a standalone demo.
+**Google direct**, model pinned `gemini-nano-banana-3`, API v1beta.
 
-## Recommendation
+Pricing (Google's standard API pricing page, per review): no free NB3 tier;
+15 image outputs ≈ **$0.50 (1K) / $0.76 (2K) / $1.70 (4K)** before inputs and
+thinking — a layered split bills *every returned layer*, so the $3 cap
+assumes 1K–2K starts, ≤2 retries per view, and per-operation usage logging.
 
-**A + B in one demo page**: fly through the environment (depth + layers),
-flip to the character turnaround that D02 consumes. ~13–15 images ≈ $2–3.
-C runs later as its own mini-demo if the reviewer likes it — it doesn't
-block D02.
-
-## API routing (no hard dependency on fal)
-
-fal is a convenience aggregator (NB + all five D02 models, one key), not a
-requirement. Options, cheapest-friction first:
-
-| Route | What it gives | Cost | Notes |
-| --- | --- | --- | --- |
-| Google AI Studio key (direct) | NB3 / NB Pro, Interactions API v1beta, all new features first | free tier exists, then paid | feature-complete path; needs a Google key |
-| **OpenRouter (existing credit)** | Gemini image models incl. nano banana family | pay-per-use credit we already hold | owner's standing preference is to not lean on OpenRouter; verify it exposes NB3's layer/depth params |
-| fal.ai key | NB Pro/NB3 + D02's five models, one key | ~$0.15/img list | consolidate when D02 starts, if at all |
-| **OpenAI (existing plan)** | GPT Image 2 — *native transparency* | API spend (separate from ChatGPT sub) | strongest comparison column for A's cutout/layer features |
-| Alibaba qwen-image / image-edit (existing plan) | image gen + edit | covered by token plan; owner rule: only on explicit request | optional comparison column |
-| MiniMax image-01 | image gen | needs one call to check Token Plan coverage | optional comparison column |
-| FLUX / SD 3.5 local | free, open weights | $0 | fallback if APIs fail; no layer/depth features |
-
-Subscriptions that *cannot* generate images (kimi, claude, open go / mimo):
-use for prompt engineering and output critique instead.
-
-## Open questions for the reviewer
-
-1. Is A+B the right demo, or is there a more compelling built-around artifact
-   for an image model with layer/depth/SVG outputs? 2D game jam? Fake
-   isometric level? Storyboard → animatic?
-2. Should D01 compare providers (NB3 vs GPT Image 2 vs qwen-image) on the
-   same features, or stay single-tool to keep the demo focused? (Compare now =
-   more valuable research, blurrier demo story; compare later = a D01b.)
-3. Depth-map quality: is gradient correlation vs RGB the right cheap metric,
-   or is there a standard perception-map benchmark worth adopting?
-4. Any reason to prefer Google-direct over OpenRouter/fal for NB3 given the
-   owner's existing plans and his OpenRouter caution?
-5. What would make this demo fail its purpose for D02 — how clean must the
-   turnaround views be to trust the bake-off?
+Other routes stay documented for D01b: OpenRouter credit (owner prefers not
+to lean on it; NB3 feature parity unverified), fal (~$0.15/img Pro list),
+GPT Image 2 (preview transparency), qwen-image (opt-in only), MiniMax
+image-01 (coverage unverified), local FLUX/SD3.5 (free fallback).
 
 ## Success criteria
 
-- Demo page on Pages: parallax + depth fly-through toggle, turnaround viewer,
-  works offline, no console errors.
-- RESULTS.md: real per-image price from first call, time per call type, depth
-  agreement number, view-drift IoU numbers, license quote (Gemini terms re:
-  training on outputs / commercial use) with URL + date.
-- D02 inputs exported: one approved 4-view character sheet + one prop concept.
+- Demo page on Pages: parallax + depth fly-through + normal relighting on
+  the field station, works offline with networking disabled (Three.js
+  bundled locally), no console errors
+- RESULTS.md: real per-image and per-layer cost from usage logs, time per
+  call type, the three depth metrics, the four turnaround checks, license
+  quote (Gemini terms) with URL + date
+- D02 inputs exported: frozen PROP-1 instrument image + approved CHR-1
+  views (or the recorded rejects if the sheet fails)
+
+## Original candidates (kept for reference)
+
+A: living painting 2.5D scene · B: turnaround studio · C: style-locked
+brancher (later mini-demo) · D: SVG footnote — full descriptions in issue #1
+and in git history.
 
 ---
 
-## Review prompt (paste into any reviewer model)
+## Review prompt (superseded, kept for reference)
 
 You are reviewing a demo proposal for a small AI-game-dev tooling lab. Read
 this file: it contains context, four candidate designs, a recommendation, API
