@@ -1,0 +1,11 @@
+[
+ {"text": "BÄCKEREI",     "bg": "#a26754", "fg": "#f3eedf", "accent": "#e3b94f", "font": "sans",  "icon": "bun"},
+ {"text": "APOTHEKE",     "bg": "#f3eedf", "fg": "#4f7a52", "accent": "#4f7a52", "font": "sans",  "icon": "cross"},
+ {"text": "SPÄTI",        "bg": "#3f5f86", "fg": "#e3b94f", "accent": "#f3eedf", "font": "vt323", "icon": "stripe"},
+ {"text": "DÖNER",        "bg": "#b5473a", "fg": "#f3eedf", "accent": "#e3b94f", "font": "sans",  "icon": "stripe"},
+ {"text": "BLUMEN",       "bg": "#4f7a52", "fg": "#f3eedf", "accent": "#ca9680", "font": "sans",  "icon": "flower"},
+ {"text": "FRISEUR",      "bg": "#2f3d47", "fg": "#e8dac1", "accent": "#b5473a", "font": "vt323", "icon": "comb"},
+ {"text": "CAFÉ",         "bg": "#463d35", "fg": "#e3c584", "accent": "#e3c584", "font": "sans",  "icon": "cup"},
+ {"text": "BUCHHANDLUNG", "bg": "#7f6a8a", "fg": "#f3eedf", "accent": "#e3b94f", "font": "sans",  "icon": "stripe"},
+ {"text": "KIOSK",        "bg": "#e3b94f", "fg": "#2b2a28", "accent": "#b5473a", "font": "vt323", "icon": "stripe"}
+]

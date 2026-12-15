@@ -1,0 +1,30 @@
+{
+  "_comment": "P7 arm A pack data. Cars: parameters for one generic low-poly car generator (lives in the engine/fixture). People: cerea-vice People.ts parameters (shirt/skin/hair indices). Positions are on the P2 block: façade at z=0, sidewalk z 0-4, road 4-14, x along the façade 0-48.",
+  "car_types": {
+    "hatch": {"length": 3.9, "width": 1.75, "body_h": 0.62, "cabin_len": 2.0, "cabin_h": 0.55, "cabin_off": -0.2},
+    "sedan": {"length": 4.6, "width": 1.82, "body_h": 0.64, "cabin_len": 2.3, "cabin_h": 0.52, "cabin_off": -0.1},
+    "van":   {"length": 5.2, "width": 1.95, "body_h": 0.95, "cabin_len": 3.9, "cabin_h": 0.75, "cabin_off": -0.55},
+    "taxi":  {"length": 4.7, "width": 1.82, "body_h": 0.64, "cabin_len": 2.3, "cabin_h": 0.52, "cabin_off": -0.1, "roof_sign": true}
+  },
+  "paints": {"taxi_cream": "#e8dac1", "slate": "#4c5a62", "oxblood": "#7a4b3e", "moss": "#556a4a", "grey": "#c4beb2", "navy": "#3f5f86", "sand": "#a69a64"},
+  "cars": [
+    {"type": "taxi",  "paint": "taxi_cream", "x": 6.0,  "z": 5.2,  "yaw": 0},
+    {"type": "hatch", "paint": "oxblood",    "x": 12.5, "z": 5.2,  "yaw": 0},
+    {"type": "van",   "paint": "grey",       "x": 20.5, "z": 5.3,  "yaw": 0},
+    {"type": "sedan", "paint": "slate",      "x": 30.0, "z": 5.2,  "yaw": 0},
+    {"type": "hatch", "paint": "moss",       "x": 36.5, "z": 5.2,  "yaw": 0},
+    {"type": "sedan", "paint": "navy",       "x": 43.5, "z": 5.2,  "yaw": 0},
+    {"type": "taxi",  "paint": "taxi_cream", "x": 19.0, "z": 11.4, "yaw": 3.14159},
+    {"type": "hatch", "paint": "sand",       "x": 33.0, "z": 11.4, "yaw": 3.14159}
+  ],
+  "people": [
+    {"id": "p0", "x": 3.5,  "z": 2.4, "shirt": 0, "skin": 0, "hair": 0},
+    {"id": "p1", "x": 4.6,  "z": 2.6, "shirt": 1, "skin": 1, "hair": 1},
+    {"id": "p2", "x": 11.0, "z": 3.0, "shirt": 2, "skin": 2, "hair": 2},
+    {"id": "p3", "x": 17.5, "z": 2.2, "shirt": 3, "skin": 0, "hair": 1},
+    {"id": "p4", "x": 24.0, "z": 2.8, "shirt": 1, "skin": 2, "hair": 0},
+    {"id": "p5", "x": 25.1, "z": 2.5, "shirt": 0, "skin": 1, "hair": 2},
+    {"id": "p6", "x": 33.5, "z": 3.1, "shirt": 3, "skin": 1, "hair": 0},
+    {"id": "p7", "x": 41.0, "z": 2.4, "shirt": 2, "skin": 0, "hair": 1}
+  ]
+}
