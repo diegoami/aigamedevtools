@@ -1,0 +1,92 @@
+{
+ "L1": {
+  "segments": 7009,
+  "unique_names": 179,
+  "budgets": {
+   "Cerea-sized (60 names, 1,000 segments)": {
+    "regions": 29,
+    "median_names": 5,
+    "max_names": 32,
+    "median_segments": 191,
+    "max_segments": 938,
+    "median_cell_km": 5.6
+   },
+   "Verona-sized (130 names, 2,700 segments)": {
+    "regions": 7,
+    "median_names": 33,
+    "max_names": 66,
+    "median_segments": 1385,
+    "max_segments": 2156,
+    "median_cell_km": 11.1
+   },
+   "Lower-Verona-sized (360 names, 6,900 segments)": {
+    "regions": 4,
+    "median_names": 45,
+    "max_names": 72,
+    "median_segments": 1461,
+    "max_segments": 2701,
+    "median_cell_km": 22.3
+   }
+  }
+ },
+ "L2": {
+  "segments": 23790,
+  "unique_names": 727,
+  "budgets": {
+   "Cerea-sized (60 names, 1,000 segments)": {
+    "regions": 60,
+    "median_names": 16,
+    "max_names": 52,
+    "median_segments": 347,
+    "max_segments": 957,
+    "median_cell_km": 3.0
+   },
+   "Verona-sized (130 names, 2,700 segments)": {
+    "regions": 30,
+    "median_names": 27,
+    "max_names": 90,
+    "median_segments": 762,
+    "max_segments": 2358,
+    "median_cell_km": 5.9
+   },
+   "Lower-Verona-sized (360 names, 6,900 segments)": {
+    "regions": 10,
+    "median_names": 55,
+    "max_names": 204,
+    "median_segments": 1695,
+    "max_segments": 5929,
+    "median_cell_km": 11.9
+   }
+  }
+ },
+ "L3": {
+  "segments": 35313,
+  "unique_names": 1311,
+  "budgets": {
+   "Cerea-sized (60 names, 1,000 segments)": {
+    "regions": 98,
+    "median_names": 19,
+    "max_names": 45,
+    "median_segments": 328,
+    "max_segments": 942,
+    "median_cell_km": 3.0
+   },
+   "Verona-sized (130 names, 2,700 segments)": {
+    "regions": 39,
+    "median_names": 39,
+    "max_names": 99,
+    "median_segments": 869,
+    "max_segments": 2699,
+    "median_cell_km": 6.0
+   },
+   "Lower-Verona-sized (360 names, 6,900 segments)": {
+    "regions": 19,
+    "median_names": 70,
+    "max_names": 259,
+    "median_segments": 1572,
+    "max_segments": 6761,
+    "median_cell_km": 12.0
+   }
+  }
+ }
+}

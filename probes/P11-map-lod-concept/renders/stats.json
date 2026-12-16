@@ -1,0 +1,73 @@
+{
+ "levels": {
+  "L1": {
+   "classes": [
+    "motorway",
+    "motorway_link",
+    "trunk",
+    "trunk_link",
+    "primary",
+    "primary_link"
+   ],
+   "km_whole_berlin": 621,
+   "ways": 6930
+  },
+  "L2": {
+   "classes": [
+    "motorway",
+    "motorway_link",
+    "trunk",
+    "trunk_link",
+    "primary",
+    "primary_link",
+    "secondary",
+    "secondary_link"
+   ],
+   "km_whole_berlin": 1619,
+   "ways": 23457
+  },
+  "L3": {
+   "classes": [
+    "motorway",
+    "motorway_link",
+    "trunk",
+    "trunk_link",
+    "primary",
+    "primary_link",
+    "secondary",
+    "secondary_link",
+    "tertiary",
+    "tertiary_link"
+   ],
+   "km_whole_berlin": 2265,
+   "ways": 34202
+  },
+  "L4": {
+   "classes": [
+    "motorway",
+    "motorway_link",
+    "trunk",
+    "trunk_link",
+    "primary",
+    "primary_link",
+    "secondary",
+    "secondary_link",
+    "tertiary",
+    "tertiary_link",
+    "residential",
+    "unclassified",
+    "living_street"
+   ],
+   "km_whole_berlin": 6672,
+   "ways": 92057
+  }
+ },
+ "never_drawn_way_counts": {
+  "service": 119352,
+  "footway": 209249,
+  "path": 19228,
+  "cycleway": 11980,
+  "track": 5349,
+  "steps": 11378
+ }
+}

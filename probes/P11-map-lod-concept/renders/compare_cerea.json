@@ -1,0 +1,80 @@
+{
+ "cerea_vice": {
+  "cerea": {
+   "nodes": 558,
+   "roads": 583,
+   "junctions_deg3plus": 66,
+   "road_km": 11.4,
+   "unique_names": 51,
+   "json_kb_nodes_roads_only": 60,
+   "buildings": 1081,
+   "manifest_kb_with_buildings": 487
+  },
+  "verona": {
+   "nodes": 2419,
+   "roads": 2695,
+   "junctions_deg3plus": 569,
+   "road_km": 51.7,
+   "unique_names": 417,
+   "json_kb_nodes_roads_only": 281,
+   "buildings": 3554,
+   "manifest_kb_with_buildings": 2093
+  },
+  "lower-verona": {
+   "nodes": 5402,
+   "roads": 6870,
+   "junctions_deg3plus": 1829,
+   "road_km": 148.6,
+   "unique_names": 361,
+   "json_kb_nodes_roads_only": 690,
+   "buildings": 9795,
+   "manifest_kb_with_buildings": 5007
+  }
+ },
+ "berlin": {
+  "L1": {
+   "nodes": 6796,
+   "roads": 7009,
+   "junctions_deg3plus": 617,
+   "road_km": 618.1,
+   "unique_names": 179,
+   "json_kb_nodes_roads_only": 720,
+   "simplify_tolerance_m": 40.0,
+   "compression": "1:20",
+   "in_game_road_km": 31
+  },
+  "L2": {
+   "nodes": 22411,
+   "roads": 23790,
+   "junctions_deg3plus": 2525,
+   "road_km": 1615.3,
+   "unique_names": 727,
+   "json_kb_nodes_roads_only": 2530,
+   "simplify_tolerance_m": 20.0,
+   "compression": "1:10",
+   "in_game_road_km": 162
+  },
+  "L3": {
+   "nodes": 33038,
+   "roads": 35313,
+   "junctions_deg3plus": 3925,
+   "road_km": 2261.6,
+   "unique_names": 1311,
+   "json_kb_nodes_roads_only": 3769,
+   "simplify_tolerance_m": 10.0,
+   "compression": "1:5",
+   "in_game_road_km": 452
+  },
+  "L4": {
+   "nodes": 100042,
+   "roads": 102718,
+   "junctions_deg3plus": 14128,
+   "road_km": 6661.2,
+   "unique_names": 9430,
+   "json_kb_nodes_roads_only": 11358,
+   "simplify_tolerance_m": 5.0,
+   "compression": "1:2",
+   "in_game_road_km": 3331
+  }
+ }
+}
