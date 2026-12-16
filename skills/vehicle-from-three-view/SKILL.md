@@ -23,6 +23,9 @@ Result quality: recognisable, clean vehicles at ~2.6-3.3k triangles (see `assets
 
 Output conventions: metres, +X forward, +Y up, +Z kerb side, origin at mid-length on the ground, vertex colours only, palette = `palette.json`.
 
+## Colour space
+glTF vertex colours (`COLOR_0`) are linear. `gen/mesh.py` converts the palette's sRGB bytes at export and marks the GLB with `asset.extras.vertexColourSpace = "linear"`. Skipping that makes everything look washed out; check any older GLB with `tools/fix_vertex_colours.py` (idempotent).
+
 ## Gotchas (all hit in the probe)
 - fal's "Shaded" material keeps colour in the **emissive** texture slot, not base colour (already handled in `postprocess.py`).
 - Do **not** drop small floating parts for fal meshes (`--keep-parts`): they are many legitimate parts (wheels, glass, panels); the TRELLIS-style filter deleted most of a bus.

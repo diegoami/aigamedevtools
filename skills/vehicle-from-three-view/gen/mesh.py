@@ -73,14 +73,22 @@ class Kit:
     def mesh(self):
         v = np.vstack(self.v); f = np.vstack(self.f)
         tv = v[f].reshape(-1, 3); tf = np.arange(len(tv)).reshape(-1, 3)
-        col = np.repeat(np.array(self.c, np.uint8), 3, axis=0); col = np.hstack([col, np.full((len(col), 1), 255, np.uint8)])
+        col = np.repeat(_linear(np.array(self.c, np.uint8)), 3, axis=0);   # glTF COLOR_0 is LINEAR: convert the palette's sRGB bytes
+        col = np.hstack([col, np.full((len(col), 1), 255, np.uint8)])
         m = trimesh.Trimesh(tv, tf, vertex_colors=col, process=False)
         t = tv[tf]; fn = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0]); fn /= np.maximum(np.linalg.norm(fn, axis=1, keepdims=True), 1e-12)
         m.vertex_normals = np.repeat(fn, 3, axis=0)                          # unwelded vertices: vertex normal == face normal (flat shading)
         return m
     def save(self, path):
         m = self.mesh(); m.fix_normals() if False else None
-        Path(path).parent.mkdir(parents=True, exist_ok=True); m.export(path); return self.tris()
+        Path(path).parent.mkdir(parents=True, exist_ok=True); m.export(path); _mark_linear(path); return self.tris()
+
+def _linear(rgb_u8):
+    c = rgb_u8 / 255.0; return np.round(np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4) * 255).astype(np.uint8)
+
+def _mark_linear(path):
+    from pygltflib import GLTF2
+    g = GLTF2().load_binary(str(path)); g.asset.extras = dict(g.asset.extras or {}, vertexColourSpace="linear"); g.save_binary(str(path))
 
 def _yaw(v, a):
     c, s = np.cos(a), np.sin(a); return v @ np.array([[c, 0, -s], [0, 1, 0], [s, 0, c]])

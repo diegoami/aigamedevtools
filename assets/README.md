@@ -10,3 +10,7 @@ Curated, load-ready outputs of the lab's probes. The probes themselves (recipes,
 | [`ambience/`](ambience/README.md) | four city ambience loops (OGG) | P4 | **ship** Stable Audio (interim hosted clips) |
 
 Not curated (still inside their probe folders): façade sheet `probes/P2-texture-sheet/outputs/A/facade.png` (P2 baseline, verdict keep), pedestrian figures `probes/P10-people-trellis/outputs/C/people/` (verdict keep) and sprites `probes/P7-street-life/outputs/B/people/`.
+
+## Colour space (fixed 2026-12-16)
+
+Until this date every GLB stored the palette's **sRGB** hex values directly in glTF `COLOR_0`, which the glTF spec defines as **linear**. Three.js therefore brightened them on output and all assets, and every probe screenshot before this date, looked washed out. All assets here are now converted (`tools/fix_vertex_colours.py`) and marked `asset.extras.vertexColourSpace = "linear"`; the lab's mesh exporter converts at export from now on. Probe screenshots older than the fix show the pale version.
