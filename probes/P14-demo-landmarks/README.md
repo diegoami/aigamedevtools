@@ -3,7 +3,7 @@
 - **Tool question:** Can the vehicle recipe (NB3 three-view sheet → fal Hyper3D Low Poly → fit to real L×H×W → palette vertex colours) make recognisable, correctly proportioned landmark buildings for the Berlin demo?
 - **Game slot:** the five wave-1 landmark models of the `berlin-drive` demo (wave 1: Brandenburger Tor, Siegessäule, Reichstag, Berliner Dom; wave 2: Gedächtniskirche, Hauptbahnhof, Schloss Bellevue, Kollhoff-Haus at Potsdamer Platz; the Fernsehturm stays the P1 TRELLIS model; the Rotes Rathaus and the Holocaust-Mahnmal are built in code).
 - **Date:** 2026-12-16
-- **Verdict:** PENDING (owner's side-by-side judgement; assets are live in the demo).
+- **Verdict:** **ship** (owner, 2026-12-16) for the generated models; the Rotes Rathaus and the Holocaust-Mahnmal are code-built exceptions (see below).
 
 ## Recipe (all in this folder)
 

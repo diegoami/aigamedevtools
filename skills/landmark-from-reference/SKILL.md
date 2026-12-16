@@ -5,7 +5,7 @@ description: Make a low-poly, palette-coloured GLB of a famous landmark from a t
 
 # Landmark from a reference image (lab probe P1, verdict ship for distant landmarks)
 
-Result: recognisable at windshield distance, rough close up (see `assets/landmarks/` in the lab repo, incl. `preview-close.png`). Cost: NB3 reference about $0.05; TRELLIS.2 is local ($0). For near landmarks the untested alternative is fal Hyper3D Low Poly (about $0.25, see the `vehicle-from-three-view` skill).
+Result: recognisable at windshield distance, rough close up (see `assets/landmarks/` in the lab repo, incl. `preview-close.png`). Cost: NB3 reference about $0.05; TRELLIS.2 is local ($0). For near landmarks use the fal Hyper3D Low Poly route (about $0.25 each, probe P14, verdict ship: NB3 three-view sheet, `vehicle-from-three-view` recipe with `FAL_PROMPT` set for buildings, `--samples 4` in `postprocess.py`; `probes/P14-demo-landmarks/README.md`). It fixed the TRELLIS proportion problem (Brandenburg Gate 65 m wide). Limits: a thin tower on a wide block (Rotes Rathaus) and highly repetitive fields (Holocaust-Mahnmal) failed and are better built in code.
 
 ## Needs
 - `GOOGLE_API_KEY` (paid-tier Gemini API) for the reference image.
