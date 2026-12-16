@@ -3,7 +3,7 @@
 - **Tool question (one sentence):** Can image-to-3D beat parametric builders for recognisable Berlin vehicles (cars and buses) at a low-poly budget?
 - **Game slot:** traffic and parked vehicles in a city pack: one flat-shaded, palette-coloured GLB per vehicle type, seen at windshield distance.
 - **Date:** 2026-12-15
-- **Verdict:** **PENDING** (owner decides from `shots/compare-*.png`).
+- **Verdict:** **drop** (owner, 2026-12-16: "the vehicles suck"). Both arms rejected as built; a new attempt, P9 (silhouette loft), follows.
 
 This is the backlog's C4 question ("wider image-to-3D bake-off: props, vehicles"), asked early at the owner's request while P1's verdict is still open. Five vehicles: cream Berlin taxi (Mercedes E-Class), Trabant 601, white delivery van, BVG double-decker, BVG articulated bus. Budgets: cars and van 1,500 triangles, buses 2,500. Palette: `palette.json` (16 colours). Real lengths/heights/widths in `vehicles.json`. Convention: +X forward, +Z kerb side, origin on the ground at mid-length.
 
@@ -63,4 +63,4 @@ License: not assessed (commercial use out of scope for the lab).
 
 ## Verdict
 
-**PENDING** — owner decision.
+**drop** — owner, 2026-12-16, after seeing the lineup and street renders: "the vehicles suck". Claude agrees: A is toy-like boxes, B is crumpled and its buses are broken. Neither arm's recipe is kept. What survives: the NB3 reference prompts, the TRELLIS.2 ComfyUI pipeline and the post-process improvements (floater removal, orientation, dimension fit), reused by P9. The lesson recorded for P9: the 1,500-triangle squeeze, not the generator, was the weak link, and a good low-poly vehicle needs a deliberate profile and cross-sections.
