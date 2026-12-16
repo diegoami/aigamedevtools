@@ -1,0 +1,5 @@
+{"sheet": "sheet-siegessaeule.png", "faces": 3500, "mode": "Raw", "seconds": 36, "keys": ["model_mesh", "model_meshes", "textures", "rigged_model_mesh", "rigged_model_meshes"]}
+{"sheet": "sheet-reichstag.png", "faces": 4500, "mode": "Raw", "seconds": 55, "keys": ["model_mesh", "model_meshes", "textures", "rigged_model_mesh", "rigged_model_meshes"]}
+{"sheet": "sheet-brandenburger_tor.png", "faces": 4000, "mode": "Raw", "seconds": 62, "keys": ["model_mesh", "model_meshes", "textures", "rigged_model_mesh", "rigged_model_meshes"]}
+{"sheet": "sheet-rotes_rathaus.png", "faces": 4500, "mode": "Raw", "seconds": 63, "keys": ["model_mesh", "model_meshes", "textures", "rigged_model_mesh", "rigged_model_meshes"]}
+{"sheet": "sheet-berliner_dom.png", "faces": 4500, "mode": "Raw", "seconds": 74, "keys": ["model_mesh", "model_meshes", "textures", "rigged_model_mesh", "rigged_model_meshes"]}

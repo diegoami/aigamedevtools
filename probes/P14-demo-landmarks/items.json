@@ -1,0 +1,32 @@
+{
+ "brandenburger_tor": {
+  "L": 65.5,
+  "H": 26,
+  "W": 11,
+  "faces": 4000
+ },
+ "siegessaeule": {
+  "L": 37,
+  "H": 67,
+  "W": 37,
+  "faces": 3500
+ },
+ "reichstag": {
+  "L": 137,
+  "H": 47,
+  "W": 97,
+  "faces": 4500
+ },
+ "berliner_dom": {
+  "L": 114,
+  "H": 116,
+  "W": 73,
+  "faces": 4500
+ },
+ "rotes_rathaus": {
+  "L": 99,
+  "H": 74,
+  "W": 88,
+  "faces": 4500
+ }
+}

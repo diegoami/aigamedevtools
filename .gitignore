@@ -7,3 +7,4 @@ probes/P10-people-trellis/outputs/C/raw/*.glb
 probes/P4-city-ambience/raw/
 probes/P12-street-furniture/outputs/raw/sheet-*.png
 probes/P13-sky-clouds/outputs/raw/*.png
+probes/P14-demo-landmarks/outputs/raw/

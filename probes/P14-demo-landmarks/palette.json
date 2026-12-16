@@ -1,0 +1,13 @@
+{
+  "_comment": "P1 landmark palette: stone/concrete/steel/red-white/gold tones. 11 of 16 reuse cerea-vice palette.ts / P2 / P7 colours; the rest are lab-chosen landmark materials (granite, patina, steel pair, concrete shade, white, gold).",
+  "colours": [
+    {"id": "sandstone",   "hex": "#dcc8a6"}, {"id": "sandstone_shade", "hex": "#bda987"}, {"id": "limestone", "hex": "#ebdfc8"},
+    {"id": "stone",       "hex": "#a08b72"}, {"id": "stone_dark", "hex": "#7d6b58"},
+    {"id": "concrete",    "hex": "#c4beb2"}, {"id": "concrete_dark", "hex": "#9d968a"},
+    {"id": "steel",       "hex": "#b0afae"}, {"id": "steel_dark", "hex": "#6c6a66"},
+    {"id": "glass",       "hex": "#2f3d47"}, {"id": "iron", "hex": "#2b2a28"},
+    {"id": "red",         "hex": "#b5473a"}, {"id": "white", "hex": "#f3eedf"},
+    {"id": "gold",        "hex": "#e3b94f"}, {"id": "granite", "hex": "#8f4f43"}, {"id": "patina", "hex": "#7fa18a"}
+  ],
+  "triangle_budget": 3000
+}
