@@ -1,0 +1,12 @@
+{"arm": "B1", "model": "fal-ai/elevenlabs/sound-effects/v2", "scene": "street_traffic", "seconds": 11, "est_usd": 0.044, "raw": "B1-street_traffic.mp3"}
+{"arm": "B1", "model": "fal-ai/elevenlabs/sound-effects/v2", "scene": "ubahn", "seconds": 11, "est_usd": 0.044, "raw": "B1-ubahn.mp3"}
+{"arm": "B1", "model": "fal-ai/elevenlabs/sound-effects/v2", "scene": "horns", "seconds": 11, "est_usd": 0.044, "raw": "B1-horns.mp3"}
+{"arm": "B1", "model": "fal-ai/elevenlabs/sound-effects/v2", "scene": "crowd_cafe", "seconds": 11, "est_usd": 0.044, "raw": "B1-crowd_cafe.mp3"}
+{"arm": "B2", "model": "fal-ai/stable-audio-3/small/sfx/base/text-to-audio", "scene": "street_traffic", "seconds": 11, "est_usd": 0.0283, "raw": "B2-street_traffic.wav"}
+{"arm": "B2", "model": "fal-ai/stable-audio-3/small/sfx/base/text-to-audio", "scene": "ubahn", "seconds": 11, "est_usd": 0.0283, "raw": "B2-ubahn.wav"}
+{"arm": "B2", "model": "fal-ai/stable-audio-3/small/sfx/base/text-to-audio", "scene": "horns", "seconds": 13, "est_usd": 0.0283, "raw": "B2-horns.wav"}
+{"arm": "B2", "model": "fal-ai/stable-audio-3/small/sfx/base/text-to-audio", "scene": "crowd_cafe", "seconds": 11, "est_usd": 0.0283, "raw": "B2-crowd_cafe.wav"}
+{"arm": "B2", "model": "fal-ai/stable-audio-3/small/sfx/base/text-to-audio", "scene": "street_traffic", "seconds": 11, "est_usd": 0.0283, "raw": "B2-street_traffic.wav"}
+{"arm": "B2", "model": "fal-ai/stable-audio-3/small/sfx/base/text-to-audio", "scene": "ubahn", "seconds": 11, "est_usd": 0.0283, "raw": "B2-ubahn.wav"}
+{"arm": "B2", "model": "fal-ai/stable-audio-3/small/sfx/base/text-to-audio", "scene": "horns", "seconds": 11, "est_usd": 0.0283, "raw": "B2-horns.wav"}
+{"arm": "B2", "model": "fal-ai/stable-audio-3/small/sfx/base/text-to-audio", "scene": "crowd_cafe", "seconds": 11, "est_usd": 0.0283, "raw": "B2-crowd_cafe.wav"}
