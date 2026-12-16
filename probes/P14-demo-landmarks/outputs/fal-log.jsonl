@@ -3,3 +3,8 @@
 {"sheet": "sheet-brandenburger_tor.png", "faces": 4000, "mode": "Raw", "seconds": 62, "keys": ["model_mesh", "model_meshes", "textures", "rigged_model_mesh", "rigged_model_meshes"]}
 {"sheet": "sheet-rotes_rathaus.png", "faces": 4500, "mode": "Raw", "seconds": 63, "keys": ["model_mesh", "model_meshes", "textures", "rigged_model_mesh", "rigged_model_meshes"]}
 {"sheet": "sheet-berliner_dom.png", "faces": 4500, "mode": "Raw", "seconds": 74, "keys": ["model_mesh", "model_meshes", "textures", "rigged_model_mesh", "rigged_model_meshes"]}
+{"sheet": "sheet-schloss_bellevue.png", "faces": 3500, "mode": "Raw", "seconds": 39, "keys": ["model_mesh", "model_meshes", "textures", "rigged_model_mesh", "rigged_model_meshes"]}
+{"sheet": "sheet-potsdamer_platz.png", "faces": 3500, "mode": "Raw", "seconds": 48, "keys": ["model_mesh", "model_meshes", "textures", "rigged_model_mesh", "rigged_model_meshes"]}
+{"sheet": "sheet-hauptbahnhof.png", "faces": 4500, "mode": "Raw", "seconds": 84, "keys": ["model_mesh", "model_meshes", "textures", "rigged_model_mesh", "rigged_model_meshes"]}
+{"sheet": "sheet-rotes_rathaus.png", "faces": 4500, "mode": "Raw", "seconds": 105, "keys": ["model_mesh", "model_meshes", "textures", "rigged_model_mesh", "rigged_model_meshes"]}
+{"sheet": "sheet-gedaechtniskirche.png", "faces": 3500, "mode": "Raw", "seconds": 52, "keys": ["model_mesh", "model_meshes", "textures", "rigged_model_mesh", "rigged_model_meshes"]}

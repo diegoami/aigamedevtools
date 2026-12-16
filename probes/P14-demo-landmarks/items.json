@@ -28,5 +28,29 @@
   "H": 74,
   "W": 88,
   "faces": 4500
+ },
+ "gedaechtniskirche": {
+  "L": 95,
+  "H": 71,
+  "W": 40,
+  "faces": 3500
+ },
+ "hauptbahnhof": {
+  "L": 320,
+  "H": 46,
+  "W": 160,
+  "faces": 4500
+ },
+ "schloss_bellevue": {
+  "L": 60,
+  "H": 20,
+  "W": 30,
+  "faces": 3500
+ },
+ "potsdamer_platz": {
+  "L": 40,
+  "H": 103,
+  "W": 40,
+  "faces": 3500
  }
 }

@@ -39,7 +39,10 @@ def segment(path):
     m = Image.fromarray(((a.min(2) < 243) * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(7)).filter(ImageFilter.MaxFilter(7))   # opening removes the thin ground lines
     mask = np.asarray(m) > 127; rb = bands(mask.sum(1), 25)
     assert len(rb) == 2, f"expected 2 row bands, got {rb}"
-    cb = bands(mask[rb[0][0]:rb[0][1]].sum(0), 40); assert len(cb) == 2, f"expected side+front in the top band, got {cb}"
+    cb = bands(mask[rb[0][0]:rb[0][1]].sum(0), 40)
+    while len(cb) > 2 and min(cb[i + 1][0] - cb[i][1] for i in range(len(cb) - 1)) < 70:      # a view made of separate parts (a ruin beside a hall): merge parts closer than 70 px
+        k = min(range(len(cb) - 1), key=lambda i: cb[i + 1][0] - cb[i][1]); cb = cb[:k] + [(cb[k][0], cb[k + 1][1])] + cb[k + 2:]
+    assert len(cb) == 2, f"expected side+front in the top band, got {cb}"
     def crop(r0, r1, c0, c1):
         sub = mask[r0:r1, c0:c1]; ys, xs = np.where(sub); y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
         return sub[y0:y1, x0:x1], np.asarray(im)[r0:r1, c0:c1][y0:y1, x0:x1]
