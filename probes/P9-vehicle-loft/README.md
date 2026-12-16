@@ -3,7 +3,7 @@
 - **Tool question (one sentence):** After P8 (both arms dropped), can a native low-poly 3D generator, fed NB3 three-view sheets, give game-quality Berlin vehicles?
 - **Game slot:** same as P8: one flat-shaded, palette-coloured GLB per vehicle type for traffic and parked cars in a city pack.
 - **Date:** 2026-12-16
-- **Verdict:** **PENDING** (owner decides from `shots/compare-*.png`).
+- **Verdict:** **ship** (owner, 2026-12-16: "there is a hell of a difference, cars are much better"). The recipe and the five vehicles are adopted; see `assets/vehicles/`.
 
 Why this exists: the owner's verdict on P8 was "the vehicles suck" (drop). The research done in between (aigamedev-style workflows, fal.ai's catalogue) showed that P8's weak link was the low-poly conversion, not the generator: fal.ai hosts generators that output a low-poly mesh natively, and "game-ready" AI cars on sale are 4–7k polygons, so P8's 1,500-triangle cap was unrealistically tight. Same five vehicles, palette, street scene and cameras as P8. Pivot made during the probe: my first idea was a silhouette loft (arm L), which failed and was replaced by fal (arm F).
 
@@ -63,4 +63,4 @@ License: not assessed (commercial use out of scope for the lab). The images are 
 
 ## Verdict
 
-**PENDING** — owner decision.
+**ship** — owner, 2026-12-16, after seeing the lineup and street renders. Adopted: the NB3 three-view sheet → fal Hyper3D Low Poly → palette-bake recipe, and `assets/vehicles/*.glb`. Open items carried forward: better colour baking for large glass areas, a rear view for the buses, other categories (landmarks, people) through the same route. A Claude Code skill packaging of the recipe is not written yet.
