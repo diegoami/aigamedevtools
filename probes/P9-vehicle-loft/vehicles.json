@@ -1,0 +1,37 @@
+{
+ "taxi": {
+  "name": "Berlin taxi, cream Mercedes E-Class",
+  "length_m": 4.92,
+  "budget": 1500,
+  "height_m": 1.46,
+  "width_m": 1.85
+ },
+ "trabant": {
+  "name": "Trabant 601",
+  "length_m": 3.56,
+  "budget": 1500,
+  "height_m": 1.45,
+  "width_m": 1.5
+ },
+ "van": {
+  "name": "white delivery van (Sprinter-type)",
+  "length_m": 5.9,
+  "budget": 1500,
+  "height_m": 2.7,
+  "width_m": 2.0
+ },
+ "bus_dd": {
+  "name": "BVG yellow double-decker bus",
+  "length_m": 11.9,
+  "budget": 2500,
+  "height_m": 4.05,
+  "width_m": 2.55
+ },
+ "bus_artic": {
+  "name": "BVG yellow articulated bus (Gelenkbus)",
+  "length_m": 18.0,
+  "budget": 2500,
+  "height_m": 3.0,
+  "width_m": 2.55
+ }
+}

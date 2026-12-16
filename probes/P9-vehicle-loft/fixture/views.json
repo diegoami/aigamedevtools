@@ -1,0 +1,3 @@
+{
+  "taxi":      {"len": 4.92},  "trabant": {"len": 3.56}, "van": {"len": 5.9}, "bus_dd": {"len": 11.9}, "bus_artic": {"len": 18.0}
+}

@@ -1,0 +1,5 @@
+{"sheet": "sheet-taxi.png", "faces": 3000, "mode": "Raw", "seconds": 36, "keys": ["model_mesh", "model_meshes", "textures", "rigged_model_mesh", "rigged_model_meshes"]}
+{"sheet": "sheet-trabant.png", "faces": 3000, "mode": "Raw", "seconds": 41, "keys": ["model_mesh", "model_meshes", "textures", "rigged_model_mesh", "rigged_model_meshes"]}
+{"sheet": "sheet-van.png", "faces": 3000, "mode": "Raw", "seconds": 40, "keys": ["model_mesh", "model_meshes", "textures", "rigged_model_mesh", "rigged_model_meshes"]}
+{"sheet": "sheet-bus_dd.png", "faces": 4000, "mode": "Raw", "seconds": 84, "keys": ["model_mesh", "model_meshes", "textures", "rigged_model_mesh", "rigged_model_meshes"]}
+{"sheet": "sheet-bus_artic.png", "faces": 4000, "mode": "Raw", "seconds": 57, "keys": ["model_mesh", "model_meshes", "textures", "rigged_model_mesh", "rigged_model_meshes"]}
