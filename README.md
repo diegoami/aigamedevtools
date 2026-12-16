@@ -25,6 +25,7 @@ and the Dec 2026 reset documented in `docs/plan.md` and issue #1.
 
 ```
 docs/            plan, backlog, research, results template
+assets/          curated, load-ready outputs (vehicles/ so far), see assets/README.md
 probes/          one folder per probe (P0-districts, P1-landmarks, ...)
   P1-landmarks/
     README.md    tool question, approach, screenshots (side-by-side vs

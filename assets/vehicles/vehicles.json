@@ -1,0 +1,45 @@
+{
+ "_comment": "Dimensions in metres (real-world). Convention: +X forward, +Y up, +Z kerb side, origin at mid-length on the ground. Vertex colours only, palette in palette.json, flat-shaded.",
+ "vehicles": {
+  "taxi": {
+   "file": "taxi.glb",
+   "name": "Berlin taxi, cream Mercedes E-Class",
+   "length_m": 4.92,
+   "height_m": 1.46,
+   "width_m": 1.85,
+   "triangles": 2644
+  },
+  "trabant": {
+   "file": "trabant.glb",
+   "name": "Trabant 601",
+   "length_m": 3.56,
+   "height_m": 1.45,
+   "width_m": 1.5,
+   "triangles": 2690
+  },
+  "van": {
+   "file": "van.glb",
+   "name": "white delivery van (Sprinter-type)",
+   "length_m": 5.9,
+   "height_m": 2.7,
+   "width_m": 2.0,
+   "triangles": 2582
+  },
+  "bus_dd": {
+   "file": "bus_dd.glb",
+   "name": "BVG yellow double-decker bus",
+   "length_m": 11.9,
+   "height_m": 4.05,
+   "width_m": 2.55,
+   "triangles": 3179
+  },
+  "bus_artic": {
+   "file": "bus_artic.glb",
+   "name": "BVG yellow articulated bus (Gelenkbus)",
+   "length_m": 18.0,
+   "height_m": 3.0,
+   "width_m": 2.55,
+   "triangles": 3315
+  }
+ }
+}
