@@ -55,3 +55,8 @@ Eight new landmarks plus two re-generations via NB3 sheet + fal: about 10 × $0.
 - **The road-graph generator does not exist yet** (P11 is a concept); building and validating it (connectivity, dual carriageways, names) is the biggest part of M1.
 - **Generated assets in a public demo:** licence terms of NB3 / fal outputs were never reviewed (the lab treated commercial use as out of scope); a public Pages demo is not selling, but the owner may want to review before wide sharing.
 - **No testing on phones/tablets** by the owner: the mobile tier will be tuned blind in M4 (only headless emulation here).
+
+## Status (2026-12-16): M1–M4 delivered, owner: "for now it is ok"
+
+Live: https://diegoami.github.io/berlin-drive/ (repo `diegoami/berlin-drive`, MIT, map data ODbL). Tour: 8 stops, 14.4 km, about 12.5 min (owner kept it over the 10 min target). Wave-2 landmarks Hauptbahnhof, Schloss Bellevue and Gedächtniskirche are off-route (map, signs, skyline). Rotes Rathaus and Holocaust-Mahnmal are built in code.
+Not verified: real-GPU frame rate (headless software renderer only), audio by ear, pedestrians by eye. Known improvements left: cockpit dashboard, local Stable Audio Open ambience (licence click pending), night, Gate/Hauptbahnhof/Bellevue placement against OSM footprints, region borders along the Spree/rail, Fernsehturm still about 200 m from the road.
