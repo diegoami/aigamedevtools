@@ -1,0 +1,6 @@
+{
+  "street_traffic": {"seconds": 24, "prompt": "Ambience of a busy European city street heard from the pavement: continuous traffic hum, cars and a bus passing with tyre noise on asphalt, distant engines. No music, no voices, steady background that can loop."},
+  "ubahn": {"seconds": 24, "prompt": "Berlin U-Bahn underground station ambience: a train approaches with rising rumble and squealing brakes, hiss of air, door warning beeps, then departs. Echoing concrete hall. No voices, no music."},
+  "horns": {"seconds": 24, "prompt": "Distant car horns and city street noise in the evening: a few honks far away over a steady low traffic bed. No music, no voices, loopable."},
+  "crowd_cafe": {"seconds": 24, "prompt": "Outdoor cafe on a pavement: murmur of many people talking, cutlery and glass clinks, light traffic in the background. No music, loopable."}
+}

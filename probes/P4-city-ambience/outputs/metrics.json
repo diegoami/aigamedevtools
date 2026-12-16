@@ -1,0 +1,86 @@
+{
+ "A/street_traffic": {
+  "seconds": 24.0,
+  "rms_dbfs": -23.1,
+  "peak_dbfs": -7.1,
+  "click_ratio": 1.16,
+  "tail_minus_head_db": 3.0
+ },
+ "A/ubahn": {
+  "seconds": 24.0,
+  "rms_dbfs": -23.1,
+  "peak_dbfs": -7.1,
+  "click_ratio": 0.94,
+  "tail_minus_head_db": 0.8
+ },
+ "A/horns": {
+  "seconds": 24.0,
+  "rms_dbfs": -23.1,
+  "peak_dbfs": -5.9,
+  "click_ratio": 0.88,
+  "tail_minus_head_db": -0.4
+ },
+ "A/crowd_cafe": {
+  "seconds": 24.0,
+  "rms_dbfs": -23.1,
+  "peak_dbfs": -6.8,
+  "click_ratio": 1.17,
+  "tail_minus_head_db": -1.3
+ },
+ "B1/street_traffic": {
+  "seconds": 22.0,
+  "rms_dbfs": -23.1,
+  "peak_dbfs": -6.5,
+  "click_ratio": 1.11,
+  "tail_minus_head_db": 2.8
+ },
+ "B1/ubahn": {
+  "seconds": 20.0,
+  "rms_dbfs": -23.0,
+  "peak_dbfs": -3.1,
+  "click_ratio": 1.48,
+  "tail_minus_head_db": 4.4
+ },
+ "B1/horns": {
+  "seconds": 22.0,
+  "rms_dbfs": -23.1,
+  "peak_dbfs": -9.7,
+  "click_ratio": 0.7,
+  "tail_minus_head_db": 0.0
+ },
+ "B1/crowd_cafe": {
+  "seconds": 22.0,
+  "rms_dbfs": -23.2,
+  "peak_dbfs": -2.9,
+  "click_ratio": 0.77,
+  "tail_minus_head_db": 2.0
+ },
+ "B2/street_traffic": {
+  "seconds": 22.0,
+  "rms_dbfs": -23.0,
+  "peak_dbfs": -6.0,
+  "click_ratio": 1.23,
+  "tail_minus_head_db": -0.1
+ },
+ "B2/ubahn": {
+  "seconds": 22.0,
+  "rms_dbfs": -23.0,
+  "peak_dbfs": -6.5,
+  "click_ratio": 0.84,
+  "tail_minus_head_db": 0.4
+ },
+ "B2/horns": {
+  "seconds": 22.0,
+  "rms_dbfs": -23.0,
+  "peak_dbfs": -6.7,
+  "click_ratio": 0.96,
+  "tail_minus_head_db": 1.7
+ },
+ "B2/crowd_cafe": {
+  "seconds": 22.0,
+  "rms_dbfs": -26.9,
+  "peak_dbfs": -1.6,
+  "click_ratio": 1.05,
+  "tail_minus_head_db": 0.9
+ }
+}
