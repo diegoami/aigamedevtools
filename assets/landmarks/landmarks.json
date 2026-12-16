@@ -1,0 +1,41 @@
+{
+ "_comment": "Real-world metres. Convention: +Y up, origin at the centre of the footprint on the ground. Vertex colours only, palette in palette.json, flat-shaded. TRELLIS.2 output, cleaned, smoothed and decimated to 6,000 triangles.",
+ "landmarks": {
+  "fernsehturm": {
+   "file": "fernsehturm.glb",
+   "name": "Fernsehturm, Berlin",
+   "height_m": 368.0,
+   "extents_xyz_m": [
+    79.25,
+    368.0,
+    77.35
+   ],
+   "triangles": 6000,
+   "vertex_colours": true
+  },
+  "brandenburger_tor": {
+   "file": "brandenburger_tor.glb",
+   "name": "Brandenburg Gate, Berlin",
+   "height_m": 26.0,
+   "extents_xyz_m": [
+    30.43,
+    26.0,
+    11.59
+   ],
+   "triangles": 6000,
+   "vertex_colours": true
+  },
+  "siegessaeule": {
+   "file": "siegessaeule.glb",
+   "name": "Siegessäule (Victory Column), Berlin",
+   "height_m": 67.0,
+   "extents_xyz_m": [
+    36.89,
+    67.0,
+    36.99
+   ],
+   "triangles": 6000,
+   "vertex_colours": true
+  }
+ }
+}

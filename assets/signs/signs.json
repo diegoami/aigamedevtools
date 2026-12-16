@@ -1,0 +1,41 @@
+{
+ "_comment": "512x128 PNGs for 3 m x 0.75 m fascia boards (NB3 drew ~3.26:1, stretched to 4:1). Palette-locked to palette.json 'signs'. Spelled correctly (checked by eye and OCR).",
+ "signs": [
+  {
+   "file": "sign-0.png",
+   "text": "BÄCKEREI"
+  },
+  {
+   "file": "sign-1.png",
+   "text": "APOTHEKE"
+  },
+  {
+   "file": "sign-2.png",
+   "text": "SPÄTI"
+  },
+  {
+   "file": "sign-3.png",
+   "text": "DÖNER"
+  },
+  {
+   "file": "sign-4.png",
+   "text": "BLUMEN"
+  },
+  {
+   "file": "sign-5.png",
+   "text": "FRISEUR"
+  },
+  {
+   "file": "sign-6.png",
+   "text": "CAFÉ"
+  },
+  {
+   "file": "sign-7.png",
+   "text": "BUCHHANDLUNG"
+  },
+  {
+   "file": "sign-8.png",
+   "text": "KIOSK"
+  }
+ ]
+}

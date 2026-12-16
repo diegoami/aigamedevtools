@@ -4,6 +4,8 @@ Curated, load-ready outputs of the lab's probes. The probes themselves (recipes,
 
 | Folder | What | From | Status |
 | --- | --- | --- | --- |
-| [`vehicles/`](vehicles/README.md) | taxi, Trabant, van, two BVG buses (GLB, vertex colours) | P9 | in use candidate (owner: "much better"); P9 verdict pending |
+| [`vehicles/`](vehicles/README.md) | taxi, Trabant, van, two BVG buses (GLB, vertex colours) | P9 | **ship** |
+| [`landmarks/`](landmarks/README.md) | Fernsehturm, Brandenburg Gate, Siegessäule (GLB, vertex colours, 6k tris) | P1 round 2 | **ship** for distant landmarks |
+| [`signs/`](signs/README.md) | nine shop-sign PNGs, 512×128, palette-locked | P7 | **ship** |
 
-Not yet curated (still inside their probe folders): façade sheet `probes/P2-texture-sheet/outputs/A/facade.png` (P2 baseline, verdict keep), shop signs and pedestrian sprites `probes/P7-street-life/outputs/B/`, landmarks `probes/P1-landmarks/outputs/{A,B}/` (P1 verdict pending; candidates to redo with the fal route).
+Not curated (still inside their probe folders): façade sheet `probes/P2-texture-sheet/outputs/A/facade.png` (P2 baseline, verdict keep), pedestrian figures `probes/P10-people-trellis/outputs/C/people/` (verdict keep) and sprites `probes/P7-street-life/outputs/B/people/`.
