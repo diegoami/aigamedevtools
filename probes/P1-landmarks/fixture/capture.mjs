@@ -16,7 +16,7 @@ await new Promise(r => server.once('listening', r));
 const port = server.address().port;
 const browser = await chromium.launch({executablePath: process.env.CHROME, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']});
 await mkdir(path.join(root, 'shots'), {recursive: true});
-for (const arm of arms) for (const lm of lms) for (const view of ['hero', 'street']) {
+for (const arm of arms) for (const lm of lms) for (const view of ['hero', 'street', 'close']) {
   const glb = `/outputs/${arm}/${lm}.glb`;
   try { await readFile(path.join(root, glb)); } catch { console.log('skip', arm, lm, '(no glb)'); continue; }
   const page = await browser.newPage({viewport: {width: 1280, height: 720}});
