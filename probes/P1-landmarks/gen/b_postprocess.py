@@ -25,7 +25,7 @@ def texture_lookup(mesh, tex):
     def f(pts):
         cp, _, tid = trimesh.proximity.closest_point(mesh, pts)
         bc = trimesh.triangles.points_to_barycentric(tris[tid], cp)
-        t = (uv[mesh.faces[tid]] * bc[..., None]).sum(1)
+        t = np.nan_to_num((uv[mesh.faces[tid]] * bc[..., None]).sum(1), nan=0.0, posinf=0.0, neginf=0.0)   # degenerate triangles give NaN barycentrics
         x = np.clip((t[:, 0] % 1.0) * (W - 1), 0, W - 1).astype(int); y = np.clip((1 - (t[:, 1] % 1.0)) * (H - 1), 0, H - 1).astype(int)
         return img[y, x]
     return f
@@ -38,8 +38,13 @@ def main(src, dst, height, tris):
     if int(np.argmax(ext)) != 1 and "--no-reorient" not in sys.argv: print("WARNING: tallest axis is not Y; check orientation")
     look = texture_lookup(m, tex)
     # decimate geometry only; colours come from the original surface afterwards
-    d = trimesh.Trimesh(m.vertices, m.faces, process=True); d.merge_vertices(merge_tex=True, merge_norm=True)   # weld UV-split vertices by position, or the decimator treats every UV seam as a border
+    d = trimesh.Trimesh(m.vertices, m.faces, process=True); d.merge_vertices(merge_tex=True, merge_norm=True)
+    if "--smooth" in sys.argv:                                                      # round 2: Taubin smoothing (no shrinkage) removes TRELLIS surface noise before decimation
+        trimesh.smoothing.filter_taubin(d, lamb=0.5, nu=-0.53, iterations=12); print('taubin smoothed')   # weld UV-split vertices by position, or the decimator treats every UV seam as a border
     print('welded', len(m.vertices), '->', len(d.vertices), 'verts')
+    if "--clean" in sys.argv:                                                      # round 2: drop floating fragments (debris around the bases in round 1)
+        parts = d.split(only_watertight=False); area = np.array([p.area for p in parts]); keep = [p for p, a in zip(parts, area) if a >= 0.02 * area.max()]
+        if len(keep) < len(parts): d = trimesh.util.concatenate(keep); print('removed', len(parts) - len(keep), 'floating fragments of', len(parts), 'components')
     for agg in (7, 9, 10, 10, 10):                                                # one pass often stops early on thin/wide shapes: repeat until within 3 % of the budget
         if len(d.faces) <= tris * 1.03: break
         d = d.simplify_quadric_decimation(face_count=tris, aggression=agg); d = trimesh.Trimesh(d.vertices, d.faces, process=True)
@@ -52,6 +57,10 @@ def main(src, dst, height, tris):
         rgb = look((tri * np.array(b)[None, :, None]).sum(1))
         votes.append(((lab(rgb)[:, None, :] - PLAB[None]) ** 2).sum(-1).argmin(1))
     votes = np.stack(votes, 1); idx = np.array([np.bincount(v, minlength=len(PAL)).argmax() for v in votes])
+    if "--smooth" in sys.argv:                                                      # majority vote over each face and its edge neighbours, twice: removes baked-shading mottling
+        adj = d.face_adjacency; nb = [[] for _ in range(len(idx))]
+        for a, b in adj: nb[a].append(b); nb[b].append(a)
+        for _ in range(2): idx = np.array([np.bincount([idx[i]] + [idx[j] for j in nb[i]], minlength=len(PAL)).argmax() for i in range(len(idx))])
     k = Kit(); k.add(d.vertices, d.faces, "stone"); k.c = [list(PAL[i]) for i in idx]   # reuse the Kit's flat-shaded exporter
     n = k.save(dst); print("wrote", dst, n, "tris,", len(set(idx.tolist())), "palette colours used, height", round(float(d.extents[1]), 1))
 

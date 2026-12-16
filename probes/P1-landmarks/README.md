@@ -48,6 +48,13 @@ Measured:
 - **Effort was lopsided.** A: three builders, a small mesh kit. B: a new tool stack: ComfyUI + 9 GB of weights, an API-graph converter for the official 45-node workflow (the template drifted from the server's node definitions: dynamic combos, widget order), a weld-then-decimate pass (UV seams stalled the decimator at 7–9k triangles until I welded by position), and one OOM workaround. Once built, adding a landmark is two commands and ~1–5 min; adding an A landmark is an hour of authoring.
 - **Not tested:** a cleanup pass for B (floater removal, normal-smoothing before decimation, higher budget like 6k), colour from several texture samples per face, hosted tools (Tripo/Rodin).
 
+## Round 2 (2026-12-16, $0): can TRELLIS be post-processed better?
+
+Prompted by the owner ("the TRELLIS results were not that terrible"). Re-processed the raw TRELLIS meshes already on disk, no new generation:
+- **Budget 3k → 6k → 10k** (`outputs/B6000`, `outputs/B10000`): looks almost the same. The roughness is not a triangle-count problem.
+- **Cleanup + Taubin smoothing + neighbour-majority face colours** (`outputs/B6000s`, flags `--clean --smooth` in `gen/b_postprocess.py`): small gain (the Fernsehturm pod rounds out, debris gone, colour mottling reduced), but TRELLIS's own geometry on thin structures is broken (holes in the pod's window band, noisy Gate columns) and decimation keeps that noise.
+- **Reading:** TRELLIS landmarks are good enough **at windshield distance**, where they beat my parametric ones on likeness (see `shots/compare-street.png`); up close (`shots/compare-round2-close.png`, `compare-round2-hero.png`, `compare-round2-street.png`) they are rough. A native low-poly generator (fal Hyper3D Low Poly, the route that fixed the vehicles in P9) is the untested alternative for near landmarks; estimated ≈ $0.25 per landmark.
+
 ## Cost
 
 | Arm | Spend ($) | Time | Iterations | Imports cleanly? |
