@@ -7,6 +7,9 @@ description: Make a low-poly, flat-shaded, palette-coloured GLB of a real vehicl
 
 Result quality: recognisable, clean vehicles at ~2.6-3.3k triangles (see `assets/vehicles/` in the lab repo). Cost per vehicle: NB3 sheet about $0.05 (estimate; the API logs tokens, not dollars) + fal $0.20.
 
+## Also works for props and trees
+The same pipeline made ten street props (lamp, Litfaßsäule, bench, bin, trees ...) in probe P12 (`assets/street-furniture/`): put the object's real length, height and width in the items file and, for tall or round objects, symmetric sheets work without a front/back flip. For objects whose first sheet view is not the left side (the bike rack), pass the view labels as the 5th argument of `fal_run.py` (for example `F,U,R`).
+
 ## Needs
 - `GOOGLE_API_KEY` (Gemini API project on a **paid** tier: `gemini-nano-banana-3` has no free API tier) and `FAL_AI_KEY` (fal.ai), exported from `~/.config/ai-keys.env`. Never print them.
 - Python venv with `trimesh numpy scipy rtree networkx fast-simplification pillow`.

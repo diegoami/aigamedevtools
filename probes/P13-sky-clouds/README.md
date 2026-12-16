@@ -3,7 +3,7 @@
 - **Tool question (one sentence):** Can generated assets give the game a convincing low-poly sky with clouds in its palette, on top of cerea-vice's gradient sky?
 - **Game slot:** sky layer of the city pack: clouds as meshes or billboards, or a sky dome texture, over the existing gradient background (`World.ts` paints a 16×128 gradient by hour: zenith `#557e9b`, haze, glow `#e5c69d`, ground `#8f8676`; there are **no clouds** today).
 - **Date:** 2026-12-16
-- **Verdict:** **PENDING** (owner decides by eye from `shots/compare-*.png`).
+- **Verdict:** **ship arm A** (owner, 2026-12-16: "pick A clouds"); assets in `assets/sky/`.
 
 Prompted by the owner: "even the sky, we would need some clouds". My earlier test renders used a flat grey placeholder sky; this probe uses the game's own gradient.
 
@@ -61,4 +61,4 @@ Total ≈ $0.85 at list prices (the APIs log tokens, not dollars; check billing)
 
 ## Verdict
 
-**PENDING** — owner decision.
+**ship (A, parametric clouds)** — owner, 2026-12-16. Adopted: the Claude-written low-poly clouds (`clouds_a.py`), used unlit over the game's gradient sky; assets in `assets/sky/`. Not adopted: NB3 sprites (B), fal meshes (F), painted panorama dome (P). Open: tint by hour, drift, density and height for the level view.

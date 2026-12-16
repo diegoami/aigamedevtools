@@ -1,0 +1,85 @@
+{
+ "_comment": "Real-world metres. +Y up, origin on the ground at the footprint centre, vertex colours (linear, marked), flat shading, palette in palette.json.",
+ "props": {
+  "linden": {
+   "file": "linden.glb",
+   "what": "a Berlin linden street tree (Linde)",
+   "length_m": 7.0,
+   "height_m": 12.0,
+   "width_m": 7.0,
+   "triangles": 1798
+  },
+  "pine": {
+   "file": "pine.glb",
+   "what": "a Scots pine (Kiefer) tree typical of Berlin parks, tall bare trunk an",
+   "length_m": 6.0,
+   "height_m": 15.0,
+   "width_m": 6.0,
+   "triangles": 2590
+  },
+  "lamp": {
+   "file": "lamp.glb",
+   "what": "a classic Berlin street lamp (Berliner Aufsatzleuchte): dark green cas",
+   "length_m": 0.6,
+   "height_m": 4.5,
+   "width_m": 0.6,
+   "triangles": 1318
+  },
+  "litfass": {
+   "file": "litfass.glb",
+   "what": "a Litfasssaeule, the Berlin advertising column: a dark green cylinder",
+   "length_m": 1.2,
+   "height_m": 3.2,
+   "width_m": 1.2,
+   "triangles": 906
+  },
+  "bench": {
+   "file": "bench.glb",
+   "what": "a public park bench",
+   "length_m": 1.8,
+   "height_m": 0.85,
+   "width_m": 0.6,
+   "triangles": 1220
+  },
+  "bin": {
+   "file": "bin.glb",
+   "what": "an orange BSR municipal street litter bin on a short post",
+   "length_m": 0.5,
+   "height_m": 1.0,
+   "width_m": 0.5,
+   "triangles": 592
+  },
+  "bus_shelter": {
+   "file": "bus_shelter.glb",
+   "what": "a modern city bus shelter: glass walls, metal frame, a flat roof and a",
+   "length_m": 3.5,
+   "height_m": 2.6,
+   "width_m": 1.5,
+   "triangles": 2358
+  },
+  "bike_rack": {
+   "file": "bike_rack.glb",
+   "what": "a steel bicycle rack",
+   "length_m": 2.0,
+   "height_m": 0.9,
+   "width_m": 0.5,
+   "triangles": 813
+  },
+  "traffic_light": {
+   "file": "traffic_light.glb",
+   "what": "a pedestrian and traffic light pole: grey steel pole",
+   "length_m": 0.6,
+   "height_m": 3.6,
+   "width_m": 0.6,
+   "triangles": 1168
+  },
+  "ubahn_sign": {
+   "file": "ubahn_sign.glb",
+   "what": "a Berlin U-Bahn station entrance sign: a blue square sign",
+   "length_m": 0.7,
+   "height_m": 3.2,
+   "width_m": 0.4,
+   "triangles": 562
+  }
+ }
+}

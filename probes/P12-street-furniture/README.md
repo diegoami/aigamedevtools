@@ -3,7 +3,7 @@
 - **Tool question (one sentence):** Do the shipped recipes (NB3 three-view sheet → fal Hyper3D Low Poly → palette bake) also work for small props and trees, and do they beat cerea-vice's parametric way of building them?
 - **Game slot:** pavement and street props in a city pack: one flat-shaded, palette-coloured GLB per prop type, placed by the pack's data.
 - **Date:** 2026-12-16
-- **Verdict:** **PENDING** (owner decides from `shots/compare-street-*.png`).
+- **Verdict:** **ship** (owner, 2026-12-16): the recipe for props; assets in `assets/street-furniture/`.
 
 > **Colour note (2026-12-16):** the first renders of this probe were washed out by a lab-wide bug (palette sRGB colours written into glTF vertex colours, which are linear). The props, vehicles and screenshots here are the corrected ones; see `assets/README.md`.
 
@@ -71,4 +71,4 @@ License: not assessed (commercial use out of scope for the lab).
 
 ## Verdict
 
-**PENDING** — owner decision.
+**ship** — owner, 2026-12-16. Adopted: the NB3 three-view sheet → fal Hyper3D Low Poly → palette bake recipe for props and trees (it is the `vehicle-from-three-view` skill, no separate skill); the ten props are in `assets/street-furniture/`. Open items: steel-grey and reddish-brown palette entries and a re-bake for the traffic light and the pine; check bike-rack arches and bench orientation at game distance.

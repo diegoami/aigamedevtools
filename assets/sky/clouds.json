@@ -1,0 +1,32 @@
+{
+ "_comment": "Low-poly clouds, real-world metres (width x height x depth of one cloud), meant to be placed 150-800 m up with unlit material (MeshBasicMaterial, vertexColors), fog off.",
+ "clouds": {
+  "cloud_cumulus": {
+   "file": "cloud_cumulus.glb",
+   "triangles": 544,
+   "extents_xyz_m": [
+    200,
+    65,
+    133
+   ]
+  },
+  "cloud_flat": {
+   "file": "cloud_flat.glb",
+   "triangles": 688,
+   "extents_xyz_m": [
+    271,
+    30,
+    114
+   ]
+  },
+  "cloud_small": {
+   "file": "cloud_small.glb",
+   "triangles": 256,
+   "extents_xyz_m": [
+    96,
+    27,
+    53
+   ]
+  }
+ }
+}
