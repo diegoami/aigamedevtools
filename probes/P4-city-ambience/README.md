@@ -3,7 +3,7 @@
 - **Tool question (one sentence):** Can procedural synthesis match the sense of place of generated ambience loops?
 - **Game slot:** looping ambience beds for the city (street traffic, U-Bahn station, distant horns, pavement crowd), played under the driving sound already in cerea-vice's `Sound.ts`. Pack data: OGG loops.
 - **Date:** 2026-12-16
-- **Verdict:** **PENDING** (owner judges by ear: listening page below).
+- **Verdict:** **ship Stable Audio** (owner, 2026-12-16: "stable audio is enough"; the owner wants the local, free **Stable Audio Open**, which is gated and not yet tested). Interim assets: `assets/ambience/` (hosted Stable Audio 3 Small SFX).
 
 **Listening page (play, pick, copy your picks):** https://claude.ai/artifact/BvLVzBKv9J3une5S19GFCY (private to the owner; MP3 copies of `outputs/`, optional blind mode). Claude cannot hear audio: everything below the "Measured" heading is objective checking, not a quality judgement.
 
@@ -51,4 +51,4 @@ Nothing about sound quality can be claimed without listening. On objective groun
 
 ## Verdict
 
-**PENDING** — owner decision.
+**ship (Stable Audio)** — owner, 2026-12-16, after listening: "stable audio is enough". The synth (A) and ElevenLabs (B1) are not adopted. Adopted recipe: Stable Audio generation per scene prompt, guidance low enough not to clip, loudness match, crossfaded loops. Open item: the owner picked the **local Stable Audio Open** (free, open weights) over the hosted Stable Audio 3 Small SFX; it needs a licence acceptance on the owner's Hugging Face account (`stabilityai/stable-audio-open-1.0` and `-small`, both returned 403 on 2026-12-16), then a local test. Until then `assets/ambience/` holds the hosted clips. Not packaged as a skill yet (waiting for the local recipe).

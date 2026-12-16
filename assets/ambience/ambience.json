@@ -1,0 +1,29 @@
+{
+ "_comment": "Interim hosted Stable Audio 3 Small SFX loops (fal.ai). To be compared with / replaced by local Stable Audio Open once the Hugging Face licence is accepted.",
+ "clips": {
+  "street_traffic": {
+   "file": "street_traffic.ogg",
+   "what": "street traffic",
+   "seconds": 22.0,
+   "rms_dbfs": -23.0
+  },
+  "ubahn": {
+   "file": "ubahn.ogg",
+   "what": "U-Bahn station arrival and departure",
+   "seconds": 22.0,
+   "rms_dbfs": -23.0
+  },
+  "horns": {
+   "file": "horns.ogg",
+   "what": "distant horns over a traffic bed",
+   "seconds": 22.0,
+   "rms_dbfs": -23.0
+  },
+  "crowd_cafe": {
+   "file": "crowd_cafe.ogg",
+   "what": "pavement crowd",
+   "seconds": 22.0,
+   "rms_dbfs": -26.9
+  }
+ }
+}
