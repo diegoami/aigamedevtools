@@ -5,6 +5,8 @@
 - **Date:** 2026-12-16
 - **Verdict:** **PENDING** (owner decides from `shots/compare-street-*.png`).
 
+> **Colour note (2026-12-16):** the first renders of this probe were washed out by a lab-wide bug (palette sRGB colours written into glTF vertex colours, which are linear). The props, vehicles and screenshots here are the corrected ones; see `assets/README.md`.
+
 ## Arms
 
 | Arm | Tool | Access | Settings |
