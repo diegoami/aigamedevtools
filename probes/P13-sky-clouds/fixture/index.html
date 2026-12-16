@@ -1,0 +1,47 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/fixture/node_modules/three/build/three.module.js","three/addons/":"/fixture/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+// Disposable P13 viewer: P2 block + vehicles under cerea-vice's gradient sky (by hour) and one of: none | A (parametric meshes) | B (sprites) | F (fal meshes) | P (painted panorama dome).
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+const q = new URLSearchParams(location.search), [W, H] = (q.get('size') || '1280,720').split(',').map(Number), set = q.get('set') || 'none', hour = q.get('hour') || 'noon';
+const cfg = await (await fetch('/outputs/scene.json')).json(), day = cfg.hours[hour];
+const hazeCol = new THREE.Color(0xc9b29c).lerp(new THREE.Color(0xaeb8c0), day);
+const renderer = new THREE.WebGLRenderer({antialias: true, preserveDrawingBuffer: true}); renderer.setPixelRatio(1); renderer.setSize(W, H, false); document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.fog = new THREE.Fog(hazeCol, 160, 1100);
+function gradientTexture() {                                              // same stops as World.ts
+  const c = document.createElement('canvas'); c.width = 16; c.height = 128; const x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 128);
+  g.addColorStop(0, '#557e9b'); g.addColorStop(.48, '#' + hazeCol.getHexString()); g.addColorStop(.58, '#e5c69d'); g.addColorStop(1, '#8f8676'); x.fillStyle = g; x.fillRect(0, 0, 16, 128);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+scene.background = set === 'none' && q.get('flat') === '1' ? new THREE.Color(0xb3b6b4) : gradientTexture();
+scene.add(new THREE.HemisphereLight(0xfff0dc, 0x6f665a, 2.3)); const sun = new THREE.DirectionalLight(0xffe6c0, 2); sun.position.set(-200, 300, 100); scene.add(sun);
+const lam = c => new THREE.MeshLambertMaterial({color: c}), loader = new GLTFLoader();
+async function glb(path, mat) { try { const g = (await loader.loadAsync(path)).scene.clone(); g.traverse(o => { if (o.isMesh) { if (!o.geometry.attributes.normal) o.geometry.computeVertexNormals(); o.material = mat(); } }); return g; } catch (e) { return null; } }
+const tex = await new THREE.TextureLoader().loadAsync('/outputs/base-facade.png'); tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.colorSpace = THREE.SRGBColorSpace; tex.magFilter = THREE.NearestFilter; tex.minFilter = THREE.LinearMipmapLinearFilter; tex.anisotropy = 8; tex.repeat.set(3, 1);
+const wall = new THREE.Mesh(new THREE.PlaneGeometry(48, 24), new THREE.MeshLambertMaterial({map: tex})); wall.position.set(24, 12, .03); scene.add(wall);
+const box = (x, y, z, w, h, d, c) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), lam(c)); m.position.set(x, y, z); scene.add(m); };
+box(24, 12, -7, 48, 24, 14, 0xc4beb2); box(24, 24.35, -7, 49, .7, 15, 0x344250);
+for (const [x0, x1, h, c] of [[-60, 0, 21, 0xd2a878], [48, 108, 20, 0xc4beb2]]) { box((x0 + x1) / 2, h / 2, -7, x1 - x0, h, 14, c); box((x0 + x1) / 2, h + .35, -7, x1 - x0 + 1, .7, 15, 0x344250); }
+box(34, -.05, 2, 220, .1, 4, 0xb7aea0); box(34, -.05, 16, 220, .1, 4, 0xb7aea0); box(34, -.06, 9, 220, .1, 10, 0x52535a); for (let x = -90; x < 130; x += 6) box(x, 0, 9, 3, .02, .2, 0xe3dbc1);
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000), lam(0x878479)); ground.rotation.x = -Math.PI / 2; ground.position.y = -.08; scene.add(ground);
+for (const c of cfg.vehicles) { const g = await glb(`/outputs/vehicles/${c.v}.glb`, () => new THREE.MeshLambertMaterial({vertexColors: true})); if (g) { const w = new THREE.Group(); w.add(g); w.position.set(c.x, 0, c.z); w.rotation.y = c.yaw; scene.add(w); } }
+const camera = new THREE.PerspectiveCamera(75, W / H, .1, 6000); const v = cfg.views[q.get('view') || 'drive']; camera.position.set(...v.pos); camera.lookAt(...v.target); camera.updateMatrixWorld();
+const SIZE = {cloud_cumulus: [220, 90], cloud_flat: [300, 40], cloud_small: [90, 45]}, NAMES = ['cloud_cumulus', 'cloud_flat', 'cloud_small'];
+if (set === 'A' || set === 'F') {                                         // meshes: unlit (the colours already carry the shading), no fog
+  const models = []; for (const n of NAMES) models.push(await glb(`/outputs/${set}/${n}.glb`, () => new THREE.MeshBasicMaterial({vertexColors: true, fog: false})));
+  cfg.clouds.forEach((c, i) => { const m = models[c.s % 3]; if (!m) return; const g = m.clone(); g.position.set(c.x, c.y, c.z); g.scale.setScalar(c.k); g.rotation.y = i * 1.3; scene.add(g); });
+}
+if (set === 'B') {                                                        // palette-locked sprites as billboards
+  const meta = await (await fetch('/outputs/B/clouds.json')).json(), texs = [];
+  for (const m of meta) { const t = await new THREE.TextureLoader().loadAsync('/outputs/B/' + m.file); t.colorSpace = THREE.SRGBColorSpace; texs.push([t, m]); }
+  cfg.clouds.forEach((c, i) => { const [t, m] = texs[(c.s + i) % texs.length]; const w = 260 * c.k, h = w * m.h / m.w; const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({map: t, transparent: true, alphaTest: .5, fog: false, depthWrite: false, side: THREE.DoubleSide})); mesh.position.set(c.x, c.y, c.z); mesh.lookAt(camera.position.x, mesh.position.y, camera.position.z); scene.add(mesh); });
+}
+if (set === 'P') {                                                        // painted panorama on an upper hemisphere centred on the camera
+  const t = await new THREE.TextureLoader().loadAsync('/outputs/P/sky-panorama.png'); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping;
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(3000, 64, 24, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshBasicMaterial({map: t, side: THREE.BackSide, fog: false, depthWrite: false})); dome.position.copy(camera.position); dome.renderOrder = -1; scene.add(dome);
+}
+renderer.render(scene, camera); window.done = true;
+</script>

@@ -1,0 +1,8 @@
+{
+  "_comment": "P13 sky palette. The sky gradient colours come from cerea-vice palette.ts (skyGradient zenith 557e9b, glow e5c69d, below 8f8676; haze low c9b29c / high aeb8c0). Cloud colours are lab-chosen whites and blue-greys with warm tints.",
+  "colours": [
+    {"id": "cloud_white", "hex": "#f4f1e8"}, {"id": "cloud_light", "hex": "#e1e5e6"}, {"id": "cloud_shade", "hex": "#bfcad3"}, {"id": "cloud_dark", "hex": "#9aaab6"},
+    {"id": "cloud_warm", "hex": "#f0d9b5"}, {"id": "cloud_rose", "hex": "#d9b3a3"}, {"id": "sky_blue", "hex": "#557e9b"}, {"id": "sky_pale", "hex": "#9db8c9"}, {"id": "sky_glow", "hex": "#e5c69d"}, {"id": "sky_haze", "hex": "#c9b29c"}
+  ],
+  "clouds": ["#f4f1e8", "#e1e5e6", "#bfcad3", "#9aaab6", "#f0d9b5", "#d9b3a3"]
+}

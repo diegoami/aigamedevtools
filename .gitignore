@@ -5,3 +5,4 @@ probes/P1-landmarks/outputs/B/raw/*.glb
 probes/P8-vehicles/outputs/B/raw/*.glb
 probes/P10-people-trellis/outputs/C/raw/*.glb
 probes/P4-city-ambience/raw/
+probes/P13-sky-clouds/outputs/raw/*.png

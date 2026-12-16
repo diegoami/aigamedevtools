@@ -1,0 +1,3 @@
+{"sheet": "sheet-cloud_cumulus.png", "faces": 600, "mode": "Raw", "seconds": 41, "keys": ["model_mesh", "model_meshes", "textures", "rigged_model_mesh", "rigged_model_meshes"]}
+{"sheet": "sheet-cloud_flat.png", "faces": 400, "mode": "Raw", "seconds": 29, "keys": ["model_mesh", "model_meshes", "textures", "rigged_model_mesh", "rigged_model_meshes"]}
+{"sheet": "sheet-cloud_small.png", "faces": 400, "mode": "Raw", "seconds": 40, "keys": ["model_mesh", "model_meshes", "textures", "rigged_model_mesh", "rigged_model_meshes"]}
