@@ -34,7 +34,7 @@ Same measures, same style (nodes + road segments with names, no buildings). cere
 
 Reading:
 - **Berlin level 1 alone already has as many road segments as Lower Verona** (7,009 vs 6,870) and 4× the kilometres, with fewer junctions (617 vs 1,829) and fewer names (179 vs 361). Level 2 is 3.5× and **level 3 is 5×** Lower Verona's segments (35,313), with 1,311 street names (3.6×) and 3.8 MB of roads-only JSON.
-- Both Verona maps were unacceptable for the owner, and Lower Verona is 2.3 times and 5.5 times Cerea's size in segments, so the whole of Berlin at any level is far beyond a single map. Even level 1 (7k segments) is at the size that already hurt.
+- Both Verona maps were unacceptable for the owner, and Verona is 4.6 times and Lower Verona 11.8 times Cerea's size in segments (2,695 and 6,870 against 583), so the whole of Berlin at any level is far beyond a single map. Even level 1 (7k segments) is at the size that already hurt.
 - cerea-vice's own notes say its first limit is **street-name plates**: about 1 MiB of texture each with mipmaps (driver dependent), so 1,311 names would be about **1.3 GiB** if all were loaded at once, against about 130 MiB for the 130 names that worked in one town (`docs/REGION_SPIKE.md`, `docs/TILED_PROTOTYPE.md`).
 - **Not measured:** buildings (Lower Verona's 9,795 buildings are probably as big a cost as the roads), draw calls, memory, frame time. This is a data-volume comparison, not a performance test; cerea-vice's docs themselves record no proof of a 60 fps budget on Windows.
 
