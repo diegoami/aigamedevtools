@@ -24,7 +24,7 @@ The compression ratios and times are my placeholders (assumptions), not measurem
 
 ## What the renders show
 
-- `renders/levels-same-area.png`: the same 9 km of central Berlin at levels 1-4. Level 1 alone already carries the structure (the east-west axis through Siegessäule and Brandenburg Gate, the ring roads, the Spree); level 2 adds the connecting grid; level 4 is the dense neighbourhood fabric (about 6.5× the road length of level 1 in this view).
+- `renders/levels-same-area.png`: the same 9 km of central Berlin at levels 1-4. Level 1 alone already carries the structure (the east-west axis through Siegessäule and Brandenburg Gate, the ring roads, the Spree); level 2 adds the connecting grid; level 4 is the dense neighbourhood fabric (across all of Berlin level 4 has about 11× the road length of level 1: 6,672 km against 621 km).
 - `renders/scale-ladder.png`: whole city (level 1), inside the Ring (2), a district (3), a neighbourhood (4): detail grows only where the map is zoomed in.
 - `renders/abstraction.png`: raw vs simplified geometry at level 3 (barely different; see dial 3).
 
