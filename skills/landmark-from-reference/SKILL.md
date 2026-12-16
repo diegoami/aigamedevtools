@@ -21,6 +21,9 @@ Result: recognisable at windshield distance, rough close up (see `assets/landmar
 
 Output: metres, +Y up, vertex colours only (`palette.json`, 16 colours), flat-shaded.
 
+## Colour space
+glTF vertex colours (`COLOR_0`) are linear. `gen/mesh.py` converts the palette's sRGB bytes at export and marks the GLB with `asset.extras.vertexColourSpace = "linear"`. Skipping that makes everything look washed out; check any older GLB with `tools/fix_vertex_colours.py` (idempotent).
+
 ## Gotchas (all hit in the probe)
 - More triangles do not fix roughness (3k, 6k and 10k looked alike). `--clean --smooth` (floating-fragment removal, Taubin smoothing, neighbour-majority colours) helps a little; thin structures stay holey.
 - The script scales by **height only**; proportions come from the generated model (the Brandenburg Gate came out 30 m wide instead of about 65 m). A non-uniform fit to real dimensions (as in the vehicle skill) is the fix and is not applied here.
