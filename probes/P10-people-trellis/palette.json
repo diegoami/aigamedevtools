@@ -1,0 +1,53 @@
+{
+ "_comment": "The 12 colours of cerea-vice People.ts createPerson() (shirts, skins, hair, trousers, shoes).",
+ "colours": [
+  {
+   "id": "shirt_blue",
+   "hex": "#5f8193"
+  },
+  {
+   "id": "shirt_terracotta",
+   "hex": "#a26754"
+  },
+  {
+   "id": "shirt_purple",
+   "hex": "#7f6a8a"
+  },
+  {
+   "id": "shirt_olive",
+   "hex": "#9c875a"
+  },
+  {
+   "id": "skin_light",
+   "hex": "#d1ab88"
+  },
+  {
+   "id": "skin_mid",
+   "hex": "#b78562"
+  },
+  {
+   "id": "skin_dark",
+   "hex": "#98694c"
+  },
+  {
+   "id": "hair_dark_brown",
+   "hex": "#473b32"
+  },
+  {
+   "id": "hair_brown",
+   "hex": "#756148"
+  },
+  {
+   "id": "hair_black",
+   "hex": "#312f2d"
+  },
+  {
+   "id": "trousers",
+   "hex": "#344451"
+  },
+  {
+   "id": "shoes",
+   "hex": "#302f2b"
+  }
+ ]
+}
