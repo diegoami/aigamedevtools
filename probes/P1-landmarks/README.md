@@ -3,7 +3,7 @@
 - **Tool question (one sentence):** Can image-to-3D beat parametric builders for recognisable Berlin landmarks at the same triangle budget?
 - **Game slot:** one GLB per hero landmark in a city pack (flat-shaded, palette vertex colours, no textures), seen from the windshield before a turn.
 - **Date:** 2026-12-15
-- **Verdict:** **PENDING** (owner decides from `shots/compare-*.png`).
+- **Verdict:** **ship** (owner, 2026-12-16): NB3 reference → TRELLIS.2 for distant landmarks. Parametric arm not adopted. Assets: `assets/landmarks/`.
 
 Three landmarks (the backlog says 2–3 now, 5–8 eventually): Fernsehturm (368 m), Brandenburg Gate (26 m), Siegessäule (67 m). Budget: 3,000 triangles each. Palette: `palette.json` (16 colours, stone/concrete/steel/red/white/gold/granite/patina).
 
@@ -70,4 +70,4 @@ License: not assessed (commercial use out of scope). TRELLIS.2 is MIT; NB3 outpu
 
 ## Verdict
 
-**PENDING** — owner decision.
+**ship** — owner, 2026-12-16. Adopted: NB3 reference image → TRELLIS.2 → cleanup, smoothing, decimation to 6,000 triangles, palette vertex colours, for landmarks seen from a distance (good likeness at windshield range, free and local). Round 2 showed that raising the budget does not fix close-up roughness; near landmarks are an open item (the untested route is fal Hyper3D Low Poly, ≈ $0.25 per landmark, the one that fixed the vehicles in P9). The parametric builders (A) are not adopted. Shipped files: `assets/landmarks/`; recipe packaged as the skill `skills/landmark-from-reference/`.

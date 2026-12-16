@@ -3,7 +3,7 @@
 - **Tool question (one sentence):** Can generated assets (shop signs, pedestrians, cars) make one block feel inhabited at windshield distance while staying pack-loadable and palette-locked?
 - **Game slot:** per-district pack data: a sign PNG per shopfront fascia (+ a sign list), pedestrian sprites or people parameters, and car parameters (type + paint + position). Generators stay in the engine/fixture.
 - **Date:** 2026-12-15
-- **Verdict:** **PENDING** (owner decides from `shots/compare-*.png`).
+- **Verdict:** **ship** the NB3 shop-sign sheet (owner, 2026-12-16); the rest is kept/superseded (people → P10, vehicles → P9).
 
 Why this probe exists: after P2 the owner found façade texture richness underwhelming ("the interesting things are signs, cars, landmarks, people"). P2's block (A façade, three repeats, shop fascias left blank on purpose) is the base here.
 
@@ -68,4 +68,4 @@ Not assessed (owner: commercial use is out of scope for the lab). Fonts: VT323 i
 
 ## Verdict
 
-**PENDING** — owner decision.
+**ship (signs) / keep (rest)** — owner, 2026-12-16. Adopted: the NB3 shop-sign sheet recipe (prompt + cutter + palette lock + spelling check; 9 of 9 signs spelled correctly). Everything else in P7 is superseded or kept as reference: pedestrians were later redone as 3D in P10 (verdict keep), and the box cars were replaced by P9's vehicles (verdict ship). Shipped files: `assets/signs/`; recipe packaged as the skill `skills/shop-sign-sheet/`.

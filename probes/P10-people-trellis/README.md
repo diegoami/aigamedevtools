@@ -3,7 +3,7 @@
 - **Tool question (one sentence):** Can TRELLIS.2 (local, free) turn NB3 pedestrian images into usable low-poly 3D people?
 - **Game slot:** pedestrians on pavements and crossings: one flat-shaded, palette-coloured GLB per figure, standing, 1.75 m, facing the road at yaw 0.
 - **Date:** 2026-12-16
-- **Verdict:** **PENDING** (owner decides from `shots/compare-people-*.png`).
+- **Verdict:** **keep** (owner, 2026-12-16): good for mid-distance standing pedestrians; not adopted yet.
 
 Requested by the owner after P1 ("TRELLIS landmarks were not that terrible; people were never tested with TRELLIS"). Same six pedestrians as P7's sprites: cut from P7's NB3 sheet, so no new NB3 spend.
 
@@ -59,4 +59,4 @@ License: not assessed (commercial use out of scope for the lab).
 
 ## Verdict
 
-**PENDING** — owner decision.
+**keep** — owner, 2026-12-16. TRELLIS people are viable for standing pedestrians at mid distance; sprites stay as the cheaper alternative. Before committing to close-ups or walking people, test fal Hyper3D Low Poly with rigging on two figures (about $0.50 plus the unpriced rigging add-on). Not packaged as a skill (that is for `ship`).
