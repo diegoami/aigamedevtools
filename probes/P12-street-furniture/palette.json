@@ -1,0 +1,9 @@
+{
+  "_comment": "P12 street-furniture palette. Foliage, trunk, iron and concrete reuse cerea-vice props (crown 5b7444, trunk 685744, post 4a5054) and the vehicle/landmark colours; BSR orange, U-Bahn blue and poster colours are lab-chosen.",
+  "colours": [
+    {"id": "trunk", "hex": "#685744"}, {"id": "bark_dark", "hex": "#4a3f33"}, {"id": "foliage", "hex": "#5b7444"}, {"id": "foliage_light", "hex": "#7a9456"}, {"id": "foliage_dark", "hex": "#44592f"},
+    {"id": "pine_green", "hex": "#3f5a40"}, {"id": "iron", "hex": "#2b2a28"}, {"id": "lamp_green", "hex": "#2f4a3d"}, {"id": "post_grey", "hex": "#4a5054"}, {"id": "concrete", "hex": "#c4beb2"},
+    {"id": "mid_grey", "hex": "#8d8f90"}, {"id": "wood", "hex": "#8a6a46"}, {"id": "wood_dark", "hex": "#5e4631"}, {"id": "glass", "hex": "#2f3d47"}, {"id": "glass_light", "hex": "#6f828f"},
+    {"id": "bsr_orange", "hex": "#d8742a"}, {"id": "ubahn_blue", "hex": "#1f55a4"}, {"id": "white", "hex": "#f3eedf"}, {"id": "red", "hex": "#b5473a"}, {"id": "yellow", "hex": "#e3b94f"}, {"id": "cream", "hex": "#e8dac1"}
+  ]
+}

@@ -1,0 +1,83 @@
+{
+ "linden": {
+  "name": "a Berlin linden street tree (Linde) with a rounded dense crown and a straight trunk",
+  "L": 7.0,
+  "H": 12.0,
+  "W": 7.0,
+  "faces": 3000,
+  "aspect": "16:9"
+ },
+ "pine": {
+  "name": "a Scots pine (Kiefer) tree typical of Berlin parks, tall bare trunk and an irregular flat-topped crown",
+  "L": 6.0,
+  "H": 15.0,
+  "W": 6.0,
+  "faces": 3000,
+  "aspect": "16:9"
+ },
+ "lamp": {
+  "name": "a classic Berlin street lamp (Berliner Aufsatzleuchte): dark green cast-iron post with a lantern on top",
+  "L": 0.6,
+  "H": 4.5,
+  "W": 0.6,
+  "faces": 1500,
+  "aspect": "16:9"
+ },
+ "litfass": {
+  "name": "a Litfasssaeule, the Berlin advertising column: a dark green cylinder with a domed cap, covered in colourful posters",
+  "L": 1.2,
+  "H": 3.2,
+  "W": 1.2,
+  "faces": 1200,
+  "aspect": "16:9"
+ },
+ "bench": {
+  "name": "a public park bench with a wooden slatted seat and back on cast-iron side frames",
+  "L": 1.8,
+  "H": 0.85,
+  "W": 0.6,
+  "faces": 1500,
+  "aspect": "16:9"
+ },
+ "bin": {
+  "name": "an orange BSR municipal street litter bin on a short post",
+  "L": 0.5,
+  "H": 1.0,
+  "W": 0.5,
+  "faces": 800,
+  "aspect": "16:9"
+ },
+ "bus_shelter": {
+  "name": "a modern city bus shelter: glass walls, metal frame, a flat roof and a bench inside",
+  "L": 3.5,
+  "H": 2.6,
+  "W": 1.5,
+  "faces": 2500,
+  "aspect": "16:9"
+ },
+ "bike_rack": {
+  "name": "a steel bicycle rack with six inverted-U loops fixed to the pavement",
+  "L": 2.0,
+  "H": 0.9,
+  "W": 0.5,
+  "faces": 1200,
+  "aspect": "16:9",
+  "labels": "F,U,R"
+ },
+ "traffic_light": {
+  "name": "a pedestrian and traffic light pole: grey steel pole with a three-lamp signal head and a small pedestrian signal",
+  "L": 0.6,
+  "H": 3.6,
+  "W": 0.6,
+  "faces": 1500,
+  "aspect": "16:9"
+ },
+ "ubahn_sign": {
+  "name": "a Berlin U-Bahn station entrance sign: a blue square sign with a white letter U on a grey steel pole",
+  "L": 0.7,
+  "H": 3.2,
+  "W": 0.4,
+  "faces": 600,
+  "aspect": "16:9"
+ }
+}
