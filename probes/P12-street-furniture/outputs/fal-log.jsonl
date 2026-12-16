@@ -1,0 +1,10 @@
+{"sheet": "sheet-linden.png", "faces": 3000, "mode": "Raw", "seconds": 40, "keys": ["model_mesh", "model_meshes", "textures", "rigged_model_mesh", "rigged_model_meshes"]}
+{"sheet": "sheet-pine.png", "faces": 3000, "mode": "Raw", "seconds": 29, "keys": ["model_mesh", "model_meshes", "textures", "rigged_model_mesh", "rigged_model_meshes"]}
+{"sheet": "sheet-lamp.png", "faces": 1500, "mode": "Raw", "seconds": 29, "keys": ["model_mesh", "model_meshes", "textures", "rigged_model_mesh", "rigged_model_meshes"]}
+{"sheet": "sheet-litfass.png", "faces": 1200, "mode": "Raw", "seconds": 40, "keys": ["model_mesh", "model_meshes", "textures", "rigged_model_mesh", "rigged_model_meshes"]}
+{"sheet": "sheet-bench.png", "faces": 1500, "mode": "Raw", "seconds": 41, "keys": ["model_mesh", "model_meshes", "textures", "rigged_model_mesh", "rigged_model_meshes"]}
+{"sheet": "sheet-bin.png", "faces": 800, "mode": "Raw", "seconds": 34, "keys": ["model_mesh", "model_meshes", "textures", "rigged_model_mesh", "rigged_model_meshes"]}
+{"sheet": "sheet-bus_shelter.png", "faces": 2500, "mode": "Raw", "seconds": 34, "keys": ["model_mesh", "model_meshes", "textures", "rigged_model_mesh", "rigged_model_meshes"]}
+{"sheet": "sheet-bike_rack.png", "faces": 1200, "mode": "Raw", "seconds": 31, "keys": ["model_mesh", "model_meshes", "textures", "rigged_model_mesh", "rigged_model_meshes"]}
+{"sheet": "sheet-traffic_light.png", "faces": 1500, "mode": "Raw", "seconds": 29, "keys": ["model_mesh", "model_meshes", "textures", "rigged_model_mesh", "rigged_model_meshes"]}
+{"sheet": "sheet-ubahn_sign.png", "faces": 600, "mode": "Raw", "seconds": 29, "keys": ["model_mesh", "model_meshes", "textures", "rigged_model_mesh", "rigged_model_meshes"]}

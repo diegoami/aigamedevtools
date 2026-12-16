@@ -1,0 +1,16 @@
+{
+  "_comment": "P8 street scene: P2/P7 block, vehicles placed like P7's cars. yaw 0 = facing +x (the way the camera drives); pi = oncoming. flipB: B meshes whose generated front faces -x and must be turned 180 degrees (set after looking at the lineup).",
+  "vehicles": [
+    {"v": "trabant",   "x": 6.0,  "z": 5.2,  "yaw": 0},
+    {"v": "taxi",      "x": 13.0, "z": 5.2,  "yaw": 0},
+    {"v": "van",       "x": 22.0, "z": 5.3,  "yaw": 0},
+    {"v": "taxi",      "x": 31.0, "z": 5.2,  "yaw": 0},
+    {"v": "bus_dd",    "x": 20.0, "z": 11.4, "yaw": 3.14159},
+    {"v": "bus_artic", "x": 52.0, "z": 11.4, "yaw": 0}
+  ],
+  "flipB": {},
+  "views": {
+    "drive":  {"pos": [-3, 1.3, 8.6],  "target": [22, 3.0, 1.5]},
+    "across": {"pos": [30, 1.25, 12.5], "target": [18, 6, 0]}
+  }
+}

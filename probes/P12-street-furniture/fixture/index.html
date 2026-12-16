@@ -1,0 +1,38 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/fixture/node_modules/three/build/three.module.js","three/addons/":"/fixture/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+// Disposable P12 viewer. mode=street: P2 block + shipped vehicles + a set of props (set=none|A|F). mode=lineup: all props of a set side by side, front-on.
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+const q = new URLSearchParams(location.search), [W, H] = (q.get('size') || '1280,720').split(',').map(Number), mode = q.get('mode') || 'street', set = q.get('set') || 'none';
+const haze = 0xb3b6b4, renderer = new THREE.WebGLRenderer({antialias: true, preserveDrawingBuffer: true}); renderer.setPixelRatio(1); renderer.setSize(W, H, false); document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(haze); scene.fog = new THREE.Fog(haze, 160, 1100);
+scene.add(new THREE.HemisphereLight(0xfff0dc, 0x6f665a, 2.3)); const sun = new THREE.DirectionalLight(0xffe6c0, 2); sun.position.set(-200, 300, 100); scene.add(sun);
+const lam = c => new THREE.MeshLambertMaterial({color: c}); const loader = new GLTFLoader();
+async function load(path, x, z, yaw = 0) {
+  let g; try { g = (await loader.loadAsync(path)).scene.clone(); } catch (e) { return null; }
+  g.traverse(o => { if (o.isMesh) { if (!o.geometry.attributes.normal) o.geometry.computeVertexNormals(); if (q.get('lin') === '1') { const c = o.geometry.attributes.color, col = new THREE.Color(); for (let i = 0; i < c.count; i++) { col.setRGB(c.getX(i), c.getY(i), c.getZ(i), THREE.SRGBColorSpace); c.setXYZ(i, col.r, col.g, col.b); } c.needsUpdate = true; } o.material = new THREE.MeshLambertMaterial({vertexColors: true}); } });
+  const w = new THREE.Group(); w.add(g); w.position.set(x, 0, z); w.rotation.y = yaw; scene.add(w); return w;
+}
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(2000, 2000), lam(0x878479)); ground.rotation.x = -Math.PI / 2; ground.position.y = -.02; scene.add(ground);
+let camera;
+if (mode === 'lineup') {
+  const names = (q.get('names') || '').split(','); let x = 0; const placed = [];
+  for (const n of names) { const w = await load(`/outputs/${set}/${n}.glb`, 0, 0, 0); if (!w) continue; const b = new THREE.Box3().setFromObject(w); const wd = b.max.x - b.min.x; w.position.x = x + wd / 2 - (b.max.x + b.min.x) / 2; x += wd + 1.2; placed.push(w); }
+  const mid = x / 2; camera = new THREE.PerspectiveCamera(30, W / H, .1, 500); const span = Math.max(x * .6, 9); camera.position.set(mid, 5.5, span * 1.9 + 8); camera.lookAt(mid, 4.5, 0);
+} else {
+  const tex = await new THREE.TextureLoader().loadAsync('/outputs/base-facade.png'); tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.colorSpace = THREE.SRGBColorSpace; tex.magFilter = THREE.NearestFilter; tex.minFilter = THREE.LinearMipmapLinearFilter; tex.anisotropy = 8; tex.repeat.set(3, 1);
+  const wall = new THREE.Mesh(new THREE.PlaneGeometry(48, 24), new THREE.MeshLambertMaterial({map: tex})); wall.position.set(24, 12, .03); scene.add(wall);
+  const box = (x, y, z, w, h, d, c) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), lam(c)); m.position.set(x, y, z); scene.add(m); };
+  box(24, 12, -7, 48, 24, 14, 0xc4beb2); box(24, 24.35, -7, 49, .7, 15, 0x344250);
+  for (const [x0, x1, h, c] of [[-60, 0, 21, 0xd2a878], [48, 108, 20, 0xc4beb2]]) { box((x0 + x1) / 2, h / 2, -7, x1 - x0, h, 14, c); box((x0 + x1) / 2, h + .35, -7, x1 - x0 + 1, .7, 15, 0x344250); }
+  box(34, -.05, 2, 220, .1, 4, 0xb7aea0); box(34, -.05, 16, 220, .1, 4, 0xb7aea0); box(34, -.06, 9, 220, .1, 10, 0x52535a); for (let x = -90; x < 130; x += 6) box(x, 0, 9, 3, .02, .2, 0xe3dbc1);
+  const cfg = await (await fetch('/outputs/scene.json')).json();
+  for (const c of cfg.vehicles) await load(`/outputs/vehicles/${c.v}.glb`, c.x, c.z, c.yaw);
+  if (set !== 'none') for (const p of cfg.props) await load(`/outputs/${set}/${p.p}.glb`, p.x, p.z, p.yaw || 0);
+  camera = new THREE.PerspectiveCamera(75, W / H, .1, 1500); const v = cfg.views[q.get('view') || 'drive']; camera.position.set(...v.pos); camera.lookAt(...v.target);
+}
+renderer.render(scene, camera); window.done = true;
+</script>
