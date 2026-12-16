@@ -13,7 +13,7 @@ scene.add(new THREE.HemisphereLight(0xfff0dc, 0x6f665a, 2.3)); const sun = new T
 const lam = c => new THREE.MeshLambertMaterial({color: c}); const loader = new GLTFLoader();
 async function load(path, x, z, yaw = 0) {
   let g; try { g = (await loader.loadAsync(path)).scene.clone(); } catch (e) { return null; }
-  g.traverse(o => { if (o.isMesh) { if (!o.geometry.attributes.normal) o.geometry.computeVertexNormals(); o.material = new THREE.MeshLambertMaterial({vertexColors: true}); } });
+  g.traverse(o => { if (o.isMesh) { if (!o.geometry.attributes.normal) o.geometry.computeVertexNormals(); if (q.get('lin') === '1') { const c = o.geometry.attributes.color, col = new THREE.Color(); for (let i = 0; i < c.count; i++) { col.setRGB(c.getX(i), c.getY(i), c.getZ(i), THREE.SRGBColorSpace); c.setXYZ(i, col.r, col.g, col.b); } c.needsUpdate = true; } o.material = new THREE.MeshLambertMaterial({vertexColors: true}); } });
   const w = new THREE.Group(); w.add(g); w.position.set(x, 0, z); w.rotation.y = yaw; scene.add(w); return w;
 }
 const ground = new THREE.Mesh(new THREE.PlaneGeometry(2000, 2000), lam(0x878479)); ground.rotation.x = -Math.PI / 2; ground.position.y = -.02; scene.add(ground);

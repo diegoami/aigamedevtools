@@ -15,7 +15,7 @@ async function shot(url, file, size = [1280, 720]) { const page = await browser.
   await page.goto(`http://localhost:${port}/fixture/index.html?${url}&size=${size.join(',')}`); await page.waitForFunction('window.done === true', null, {timeout: 120000});
   await page.locator('canvas').screenshot({path: path.join(root, 'shots', file)}); await page.close(); console.log('shot', file); }
 for (const set of sets) {
-  if (what === 'street') for (const view of ['drive', 'across', 'close']) await shot(`mode=street&set=${set}&view=${view}`, `street-${set}-${view}.png`);
+  if (what === 'street') for (const view of ['drive', 'across', 'close']) await shot(`mode=street&set=${set}&view=${view}${process.env.LIN ? '&lin=1' : ''}`, `street-${set}-${view}${process.env.LIN ? '-lin' : ''}.png`);
   else { const items = JSON.parse(await readFile(path.join(root, 'items.json'), 'utf8')); const names = Object.keys(items);
     await shot(`mode=lineup&set=${set}&names=${names.slice(0, 5).join(',')}`, `lineup-${set}-1.png`, [1600, 520]); await shot(`mode=lineup&set=${set}&names=${names.slice(5).join(',')}`, `lineup-${set}-2.png`, [1600, 520]); }
 }
